@@ -1,0 +1,1052 @@
+[
+  {
+    "id": 1000,
+    "artist": "OSA",
+    "profile": "https://music.yandex.ru/artist/9882721",
+    "image": "https://avatars.yandex.net/get-music-content/16154377/ed430193.p.9882721/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1001,
+    "artist": "урал гайсин",
+    "profile": "https://music.yandex.ru/artist/17457611",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1002,
+    "artist": "Джон Гарик",
+    "profile": "https://music.yandex.ru/artist/20626921",
+    "image": "https://avatars.yandex.net/get-music-content/20974004/e16f5aa6.p.20626921/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1003,
+    "artist": "NEWLIGHTCHILD",
+    "profile": "https://music.yandex.ru/artist/10213190",
+    "image": "https://avatars.yandex.net/get-music-content/20608190/9efffde6.p.10213190/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1004,
+    "artist": "A-THIS 52",
+    "profile": "https://music.yandex.ru/artist/17140829",
+    "image": "https://avatars.yandex.net/get-music-content/20855185/534c4667.p.17140829/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1005,
+    "artist": "Heronwater",
+    "profile": "https://music.yandex.ru/artist/7883696",
+    "image": "https://avatars.yandex.net/get-music-content/21498071/d9122326.p.7883696/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1006,
+    "artist": "VILLIAN",
+    "profile": "https://music.yandex.ru/artist/24322167",
+    "image": "https://avatars.yandex.net/get-music-content/20712233/a2c4f517.p.24322167/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1007,
+    "artist": "ICEGERGERT",
+    "profile": "https://music.yandex.ru/artist/11307507",
+    "image": "https://avatars.yandex.net/get-music-content/20372582/d1876e7f.p.11307507/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1008,
+    "artist": "OG Buda",
+    "profile": "https://music.yandex.ru/artist/5880813",
+    "image": "https://avatars.yandex.net/get-music-content/16508792/c904a679.p.5880813/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1009,
+    "artist": "MACAN",
+    "profile": "https://music.yandex.ru/artist/3892062",
+    "image": "https://avatars.yandex.net/get-music-content/14304155/77471f61.p.3892062/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1010,
+    "artist": "FrozEX",
+    "profile": "https://music.yandex.ru/artist/6381151",
+    "image": "https://avatars.yandex.net/get-music-content/17696724/dc3dfb57.p.6381151/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1011,
+    "artist": "TWI#DRILLY",
+    "profile": "https://music.yandex.ru/artist/24360562",
+    "image": "https://avatars.yandex.net/get-music-content/20031403/9d9d3d00.p.24360562/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1012,
+    "artist": "flower016",
+    "profile": "https://music.yandex.ru/artist/16895309",
+    "image": "https://avatars.yandex.net/get-music-content/16406615/85d90bf4.p.16895309/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1013,
+    "artist": "blankuito",
+    "profile": "https://music.yandex.ru/artist/26403640",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1014,
+    "artist": "ZMRK",
+    "profile": "https://music.yandex.ru/artist/8638990",
+    "image": "https://avatars.yandex.net/get-music-content/17699177/09e47aa7.p.8638990/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1015,
+    "artist": "POLTABLETKI",
+    "profile": "https://music.yandex.ru/artist/4339776",
+    "image": "https://avatars.yandex.net/get-music-content/15134515/1f318108.p.4339776/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1016,
+    "artist": "kizaru",
+    "profile": "https://music.yandex.ru/artist/3879764",
+    "image": "https://avatars.yandex.net/get-music-content/17722696/bf0f2bf4.p.3879764/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1017,
+    "artist": "TSB",
+    "profile": "https://music.yandex.ru/artist/17605075",
+    "image": "https://avatars.yandex.net/get-music-content/16406615/1f58ff8a.p.17605075/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1018,
+    "artist": "OPT",
+    "profile": "https://music.yandex.ru/artist/11414527",
+    "image": "https://avatars.yandex.net/get-music-content/16496077/ab71d747.p.11414527/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1019,
+    "artist": "L9XO",
+    "profile": "https://music.yandex.ru/artist/13703907",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1020,
+    "artist": "Osamason",
+    "profile": "https://music.yandex.ru/artist/12803214",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1021,
+    "artist": "UnoTheActivist",
+    "profile": "https://music.yandex.ru/artist/4473183",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1022,
+    "artist": "Homixide Gang",
+    "profile": "https://music.yandex.ru/artist/11578931",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1023,
+    "artist": "Rich Amiri",
+    "profile": "https://music.yandex.ru/artist/8717087",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1024,
+    "artist": "Cochise",
+    "profile": "https://music.yandex.ru/artist/10937209",
+    "image": "https://avatars.yandex.net/get-music-content/4304260/3b9468fb.p.10937209/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1025,
+    "artist": "Trippie Redd",
+    "profile": "https://music.yandex.ru/artist/5088800",
+    "image": "https://avatars.yandex.net/get-music-content/4401814/9e632a2c.p.5088800/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1026,
+    "artist": "Yeat",
+    "profile": "https://music.yandex.ru/artist/6527372",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1027,
+    "artist": "Ken Carson",
+    "profile": "https://music.yandex.ru/artist/6477910",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1028,
+    "artist": "Destroy Lonely",
+    "profile": "https://music.yandex.ru/artist/7082166",
+    "image": "https://avatars.yandex.net/get-music-content/13529784/6122c438.p.7082166/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1029,
+    "artist": "Playboi Carti",
+    "profile": "https://music.yandex.ru/artist/4113580",
+    "image": "https://avatars.yandex.net/get-music-content/2789402/39e870a3.p.4113580/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1030,
+    "artist": "Semo28",
+    "profile": "https://music.yandex.ru/artist/18005822",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1031,
+    "artist": "ASTRO",
+    "profile": "https://music.yandex.ru/artist/24261895",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1032,
+    "artist": "диаскинтест",
+    "profile": "https://music.yandex.ru/artist/18617998",
+    "image": "https://avatars.yandex.net/get-music-content/12799091/ee101b26.p.18617998/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1033,
+    "artist": "GH93",
+    "profile": "https://music.yandex.ru/artist/23608939",
+    "image": "https://avatars.yandex.net/get-music-content/14651289/a72087d2.p.23608939/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1034,
+    "artist": "Vienna I",
+    "profile": "https://music.yandex.ru/artist/9580942",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1035,
+    "artist": "ХОПА",
+    "profile": "https://music.yandex.ru/artist/6285189",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1036,
+    "artist": "Старый Гном",
+    "profile": "https://music.yandex.ru/artist/4264557",
+    "image": "https://avatars.yandex.net/get-music-content/149669/954f700f.p.4264557/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1037,
+    "artist": "TumaniYO",
+    "profile": "https://music.yandex.ru/artist/5734930",
+    "image": "https://avatars.yandex.net/get-music-content/17659240/6fb40331.p.5734930/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1038,
+    "artist": "Doechii",
+    "profile": "https://music.yandex.ru/artist/7334819",
+    "image": "https://avatars.yandex.net/get-music-content/16469857/97edf56a.p.7334819/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1039,
+    "artist": "Miyagi & Эндшпиль",
+    "profile": "https://music.yandex.ru/artist/4611844",
+    "image": "https://avatars.yandex.net/get-music-content/16406615/8725acce.p.4611844/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1040,
+    "artist": "HOLLYFLAME",
+    "profile": "https://music.yandex.ru/artist/8198857",
+    "image": "https://avatars.yandex.net/get-music-content/14350511/9568f5f2.p.8198857/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1041,
+    "artist": "MONA",
+    "profile": "https://music.yandex.ru/artist/16462671",
+    "image": "https://avatars.yandex.net/get-music-content/20855185/deda9af9.p.16462671/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1042,
+    "artist": "NЮ",
+    "profile": "https://music.yandex.ru/artist/6467364",
+    "image": "https://avatars.yandex.net/get-music-content/20031403/bac09339.p.6467364/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1043,
+    "artist": "BEARWOLF",
+    "profile": "https://music.yandex.ru/artist/21022190",
+    "image": "https://avatars.yandex.net/get-music-content/16334817/37e9a6e1.p.21022190/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1044,
+    "artist": "Ваня Дмитриенко",
+    "profile": "https://music.yandex.ru/artist/9376188",
+    "image": "https://avatars.yandex.net/get-music-content/17696724/2e563a77.p.9376188/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1045,
+    "artist": "MIA BOYKA",
+    "profile": "https://music.yandex.ru/artist/6767066",
+    "image": "https://avatars.yandex.net/get-music-content/19035207/53e4dab6.p.6767066/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1046,
+    "artist": "Zivert",
+    "profile": "https://music.yandex.ru/artist/5007577",
+    "image": "https://avatars.yandex.net/get-music-content/9837405/427d593a.p.5007577/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1047,
+    "artist": "ANNA ASTI",
+    "profile": "https://music.yandex.ru/artist/15691816",
+    "image": "https://avatars.yandex.net/get-music-content/20608190/0c33d957.p.15691816/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1048,
+    "artist": "Дима Билан",
+    "profile": "https://music.yandex.ru/artist/41110",
+    "image": "https://avatars.yandex.net/get-music-content/20855185/2a219379.p.41110/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1049,
+    "artist": "ARTIK & ASTI",
+    "profile": "https://music.yandex.ru/artist/666984",
+    "image": "https://avatars.yandex.net/get-music-content/20189877/91c817e2.p.666984/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1050,
+    "artist": "Shiny Ruby",
+    "profile": "https://music.yandex.ru/artist/8663530",
+    "image": "https://avatars.yandex.net/get-music-content/14707562/ec537531.p.8663530/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1051,
+    "artist": "LXNER",
+    "profile": "https://music.yandex.ru/artist/7992142",
+    "image": "https://avatars.yandex.net/get-music-content/10960834/1fd3c98a.p.7992142/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1052,
+    "artist": "Logmarin",
+    "profile": "https://music.yandex.ru/artist/8605295",
+    "image": "https://avatars.yandex.net/get-music-content/19999910/8bd5db5e.p.8605295/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1053,
+    "artist": "ADRIAN HIS",
+    "profile": "https://music.yandex.ru/artist/19005142",
+    "image": "https://avatars.yandex.net/get-music-content/20372582/bede0992.p.19005142/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1054,
+    "artist": "TEMNEE",
+    "profile": "https://music.yandex.ru/artist/10996869",
+    "image": "https://avatars.yandex.net/get-music-content/17659240/236ef487.p.10996869/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1055,
+    "artist": "quandor",
+    "profile": "https://music.yandex.ru/artist/6423945",
+    "image": "https://avatars.yandex.net/get-music-content/9837520/e01da538.p.6423945/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1056,
+    "artist": "Loqiemean",
+    "profile": "https://music.yandex.ru/artist/4545156",
+    "image": "https://avatars.yandex.net/get-music-content/14651289/1431adcf.p.4545156/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1057,
+    "artist": "Xcho",
+    "profile": "https://music.yandex.ru/artist/7251201",
+    "image": "https://avatars.yandex.net/get-music-content/9784575/ffaa7ca4.p.7251201/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1058,
+    "artist": "Pharaoh",
+    "profile": "https://music.yandex.ru/artist/749990",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1059,
+    "artist": "madk1d",
+    "profile": "https://music.yandex.ru/artist/13992820",
+    "image": "https://avatars.yandex.net/get-music-content/16154377/8c926995.p.13992820/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1060,
+    "artist": "Ricky Hil",
+    "profile": "https://music.yandex.ru/artist/4138911",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1061,
+    "artist": "Ro Ransom",
+    "profile": "https://music.yandex.ru/artist/3750870",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1062,
+    "artist": "Ugly God",
+    "profile": "https://music.yandex.ru/artist/4639603",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1063,
+    "artist": "Lex Luger",
+    "profile": "https://music.yandex.ru/artist/1333412",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1064,
+    "artist": "LOVV66",
+    "profile": "https://music.yandex.ru/artist/6988798",
+    "image": "https://avatars.yandex.net/get-music-content/17784780/35a73a2b.p.6988798/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1065,
+    "artist": "ROCKET",
+    "profile": "https://music.yandex.ru/artist/5625690",
+    "image": "https://avatars.yandex.net/get-music-content/19035207/1e10a054.p.5625690/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1066,
+    "artist": "Yanix",
+    "profile": "https://music.yandex.ru/artist/4462686",
+    "image": "https://avatars.yandex.net/get-music-content/119639/0b8e7262.p.4462686/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1067,
+    "artist": "Future",
+    "profile": "https://music.yandex.ru/artist/18009",
+    "image": "https://avatars.yandex.net/get-music-content/2386207/126bb1dc.p.18009/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1068,
+    "artist": "Travis Scott",
+    "profile": "https://music.yandex.ru/artist/999165",
+    "image": "https://avatars.yandex.net/get-music-content/192707/a2cf86a0.p.999165/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1069,
+    "artist": "Big Baby Tape",
+    "profile": "https://music.yandex.ru/artist/5701276",
+    "image": "https://avatars.yandex.net/get-music-content/17722696/f196a1ee.p.5701276/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1070,
+    "artist": "74blade",
+    "profile": "https://music.yandex.ru/artist/13479629",
+    "image": "https://avatars.yandex.net/get-music-content/20305588/76b77cd8.p.13479629/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1071,
+    "artist": "DRAWMEDEATH",
+    "profile": "https://music.yandex.ru/artist/13708129",
+    "image": "https://avatars.yandex.net/get-music-content/15401259/7144319e.p.13708129/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1072,
+    "artist": "NVRVYN",
+    "profile": "https://music.yandex.ru/artist/23671667",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1073,
+    "artist": "aeropixel",
+    "profile": "https://music.yandex.ru/artist/27094562",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1074,
+    "artist": "NIGYL",
+    "profile": "https://music.yandex.ru/artist/16782935",
+    "image": "https://avatars.yandex.net/get-music-content/16496077/27c998ea.p.16782935/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1075,
+    "artist": "KIRXSHA",
+    "profile": "https://music.yandex.ru/artist/19681143",
+    "image": "https://avatars.yandex.net/get-music-content/10129881/26cbe524.p.19681143/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1076,
+    "artist": "LXSTURY",
+    "profile": "https://music.yandex.ru/artist/15668961",
+    "image": "https://avatars.yandex.net/get-music-content/12799091/7acbc28c.p.15668961/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1077,
+    "artist": "KILLERNXVA",
+    "profile": "https://music.yandex.ru/artist/22057513",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1078,
+    "artist": "REA4E",
+    "profile": "https://music.yandex.ru/artist/17292585",
+    "image": "https://avatars.yandex.net/get-music-content/17699177/4b419656.p.17292585/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1079,
+    "artist": "NUEKI",
+    "profile": "https://music.yandex.ru/artist/11175741",
+    "image": "https://avatars.yandex.net/get-music-content/14183125/5b15caba.p.11175741/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1080,
+    "artist": "1NZZiDENT",
+    "profile": "https://music.yandex.ru/artist/17936782",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1081,
+    "artist": "Police In Paris",
+    "profile": "https://music.yandex.ru/artist/21518729",
+    "image": "https://avatars.yandex.net/get-music-content/20712233/6f01ed4c.p.21518729/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1082,
+    "artist": "kvmly",
+    "profile": "https://music.yandex.ru/artist/19653299",
+    "image": "https://avatars.yandex.net/get-music-content/13043189/60ad310c.p.19653299/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1083,
+    "artist": "Astradreamer",
+    "profile": "https://music.yandex.ru/artist/20924547",
+    "image": "https://avatars.yandex.net/get-music-content/17681324/c2a52af1.p.20924547/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1084,
+    "artist": "Izzamuzzic",
+    "profile": "https://music.yandex.ru/artist/4477099",
+    "image": "https://avatars.yandex.net/get-music-content/10874616/61e7e15b.p.4477099/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1085,
+    "artist": "LONOWN",
+    "profile": "https://music.yandex.ru/artist/17590207",
+    "image": "https://avatars.yandex.net/get-music-content/13043189/77276d8a.p.17590207/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1086,
+    "artist": "NBSPLV",
+    "profile": "https://music.yandex.ru/artist/5466847",
+    "image": "https://avatars.yandex.net/get-music-content/10092855/097563c0.p.5466847/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1087,
+    "artist": "Justice",
+    "profile": "https://music.yandex.ru/artist/54408",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1088,
+    "artist": "The Chemical Brothers",
+    "profile": "https://music.yandex.ru/artist/82159",
+    "image": "https://avatars.yandex.net/get-music-content/95061/55ea3bbf.p.82159/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1089,
+    "artist": "The Prodigy",
+    "profile": "https://music.yandex.ru/artist/12674",
+    "image": "https://avatars.yandex.net/get-music-content/4401814/76416081.p.12674/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1090,
+    "artist": "supwel",
+    "profile": "https://music.yandex.ru/artist/12841054",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1091,
+    "artist": "Marshal Soul",
+    "profile": "https://music.yandex.ru/artist/25880562",
+    "image": "https://avatars.yandex.net/get-music-content/20974004/a4f0e4c7.p.25880562/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1092,
+    "artist": "Shifty Brent",
+    "profile": "https://music.yandex.ru/artist/24834266",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1093,
+    "artist": "DJ DANI WOO",
+    "profile": "https://music.yandex.ru/artist/23187960",
+    "image": "https://avatars.yandex.net/get-music-content/13529784/30895bcd.p.23187960/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1094,
+    "artist": "M'Dee",
+    "profile": "https://music.yandex.ru/artist/1023815",
+    "image": "https://avatars.yandex.net/get-music-content/15042045/8544cb6a.p.1023815/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1095,
+    "artist": "JMSN",
+    "profile": "https://music.yandex.ru/artist/1141213",
+    "image": "https://avatars.yandex.net/get-music-content/16464214/33d9e53f.p.1141213/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1096,
+    "artist": "By Индия",
+    "profile": "https://music.yandex.ru/artist/8809832",
+    "image": "https://avatars.yandex.net/get-music-content/15406468/bc7f3a5f.p.8809832/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1097,
+    "artist": "Keyshia Cole",
+    "profile": "https://music.yandex.ru/artist/3544",
+    "image": "https://avatars.yandex.net/get-music-content/42108/a1556c9a.p.3544/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1098,
+    "artist": "Rihanna",
+    "profile": "https://music.yandex.ru/artist/3477",
+    "image": "https://avatars.yandex.net/get-music-content/95061/984409bc.p.3477/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1099,
+    "artist": "The Weeknd",
+    "profile": "https://music.yandex.ru/artist/611169",
+    "image": "https://avatars.yandex.net/get-music-content/16616584/b39a83e7.p.611169/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1100,
+    "artist": "TRITIA",
+    "profile": "https://music.yandex.ru/artist/5379284",
+    "image": "https://avatars.yandex.net/get-music-content/20031403/1aedaa9b.p.5379284/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1101,
+    "artist": "7Б",
+    "profile": "https://music.yandex.ru/artist/41213",
+    "image": "https://avatars.yandex.net/get-music-content/98892/09410481.p.41213/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1102,
+    "artist": "Танцы Минус",
+    "profile": "https://music.yandex.ru/artist/41050",
+    "image": "https://avatars.yandex.net/get-music-content/15042045/f4ac77b8.p.41050/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1103,
+    "artist": "Смысловые Галлюцинации",
+    "profile": "https://music.yandex.ru/artist/41051",
+    "image": "https://avatars.yandex.net/get-music-content/49707/ecfb40de.p.41051/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1104,
+    "artist": "Мумий Тролль",
+    "profile": "https://music.yandex.ru/artist/41098",
+    "image": "https://avatars.yandex.net/get-music-content/2806365/fffb6dd8.p.41098/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1105,
+    "artist": "Звери",
+    "profile": "https://music.yandex.ru/artist/156427",
+    "image": "https://avatars.yandex.net/get-music-content/17696724/ff983ee0.p.156427/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1106,
+    "artist": "Сплин",
+    "profile": "https://music.yandex.ru/artist/161243",
+    "image": "https://avatars.yandex.net/get-music-content/19035207/44715161.p.161243/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1107,
+    "artist": "ДДТ",
+    "profile": "https://music.yandex.ru/artist/358612",
+    "image": "https://avatars.yandex.net/get-music-content/5413882/66b91a87.p.358612/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1108,
+    "artist": "Nautilus Pompilius",
+    "profile": "https://music.yandex.ru/artist/41138",
+    "image": "https://avatars.yandex.net/get-music-content/113160/994cf0fd.p.41138/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1109,
+    "artist": "КИНО",
+    "profile": "https://music.yandex.ru/artist/41075",
+    "image": "https://avatars.yandex.net/get-music-content/33216/c6d507c7.p.41075/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1110,
+    "artist": "CUPSIZE",
+    "profile": "https://music.yandex.ru/artist/10946087",
+    "image": "https://avatars.yandex.net/get-music-content/16496077/679ac155.p.10946087/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1111,
+    "artist": "БРЕДИШЬ",
+    "profile": "https://music.yandex.ru/artist/12374677",
+    "image": "https://avatars.yandex.net/get-music-content/20372582/0865ce11.p.12374677/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1112,
+    "artist": "Essecer",
+    "profile": "https://music.yandex.ru/artist/23776931",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1113,
+    "artist": "Джизус",
+    "profile": "https://music.yandex.ru/artist/6285536",
+    "image": "https://avatars.yandex.net/get-music-content/14304155/88e01c54.p.6285536/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1114,
+    "artist": "Lumen",
+    "profile": "https://music.yandex.ru/artist/41123",
+    "image": "https://avatars.yandex.net/get-music-content/15682289/a3a9fc0d.p.41123/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1115,
+    "artist": "Animal ДжаZ",
+    "profile": "https://music.yandex.ru/artist/188970",
+    "image": "https://avatars.yandex.net/get-music-content/5375761/8ff30c7d.p.188970/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1116,
+    "artist": "Skillet",
+    "profile": "https://music.yandex.ru/artist/49258",
+    "image": "https://avatars.yandex.net/get-music-content/142001/0b118395.p.49258/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1117,
+    "artist": "Evanescence",
+    "profile": "https://music.yandex.ru/artist/110173",
+    "image": "https://avatars.yandex.net/get-music-content/118603/383b2b02.p.110173/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1118,
+    "artist": "Muse",
+    "profile": "https://music.yandex.ru/artist/12048",
+    "image": "https://avatars.yandex.net/get-music-content/114728/8661faf7.p.12048/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1119,
+    "artist": "Nirvana",
+    "profile": "https://music.yandex.ru/artist/9262",
+    "image": "https://avatars.yandex.net/get-music-content/5496390/06f54371.p.9262/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1120,
+    "artist": "SlawikXSound",
+    "profile": "https://music.yandex.ru/artist/25866428",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1121,
+    "artist": "Dan Korshunov",
+    "profile": "https://music.yandex.ru/artist/5040985",
+    "image": "https://avatars.yandex.net/get-music-content/15042045/f6e4e6aa.p.5040985/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1122,
+    "artist": "KASIMOFF",
+    "profile": "https://music.yandex.ru/artist/19243678",
+    "image": "https://avatars.yandex.net/get-music-content/17699177/9ae89796.p.19243678/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1123,
+    "artist": "D.HASH",
+    "profile": "https://music.yandex.ru/artist/10794968",
+    "image": "https://avatars.yandex.net/get-music-content/19752797/3ef6db45.p.10794968/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1124,
+    "artist": "ONEIL",
+    "profile": "https://music.yandex.ru/artist/9987979",
+    "image": "https://avatars.yandex.net/get-music-content/17699177/f1623fd0.p.9987979/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1125,
+    "artist": "KILLTEQ",
+    "profile": "https://music.yandex.ru/artist/10794972",
+    "image": "https://avatars.yandex.net/get-music-content/17659805/407e3436.p.10794972/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1126,
+    "artist": "Little Big",
+    "profile": "https://music.yandex.ru/artist/1280361",
+    "image": "https://avatars.yandex.net/get-music-content/13529784/7743a18f.p.1280361/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1127,
+    "artist": "DJ SMASH",
+    "profile": "https://music.yandex.ru/artist/155946",
+    "image": "https://avatars.yandex.net/get-music-content/139444/a92442c4.p.155946/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1128,
+    "artist": "INNA",
+    "profile": "https://music.yandex.ru/artist/170642",
+    "image": "https://avatars.yandex.net/get-music-content/5503671/5c4bd8ee.p.170642/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1129,
+    "artist": "David Guetta",
+    "profile": "https://music.yandex.ru/artist/452",
+    "image": "https://avatars.yandex.net/get-music-content/5559490/9503195f.p.452/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1130,
+    "artist": "Your Bunny Wrote",
+    "profile": "https://music.yandex.ru/artist/8595612",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1131,
+    "artist": "Solene Noir",
+    "profile": "https://music.yandex.ru/artist/24361005",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1132,
+    "artist": "Fausto Papetti",
+    "profile": "https://music.yandex.ru/artist/220025",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1133,
+    "artist": "Ирина Отиева",
+    "profile": "https://music.yandex.ru/artist/233565",
+    "image": "https://avatars.yandex.net/get-music-content/15401259/c3c447e6.p.233565/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1134,
+    "artist": "Melody Gardot",
+    "profile": "https://music.yandex.ru/artist/2391",
+    "image": "https://avatars.yandex.net/get-music-content/2397565/f1651517.p.2391/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1135,
+    "artist": "Diana Krall",
+    "profile": "https://music.yandex.ru/artist/2885",
+    "image": "https://avatars.yandex.net/get-music-content/2480468/2cb8f7cb.p.2885/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1136,
+    "artist": "Norah Jones",
+    "profile": "https://music.yandex.ru/artist/593",
+    "image": "https://avatars.yandex.net/get-music-content/2358262/6f407781.p.593/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1137,
+    "artist": "Nina Simone",
+    "profile": "https://music.yandex.ru/artist/8616",
+    "image": "https://avatars.yandex.net/get-music-content/42108/bb5ae2ee.p.8616/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1138,
+    "artist": "Ella Fitzgerald",
+    "profile": "https://music.yandex.ru/artist/2678",
+    "image": "https://avatars.yandex.net/get-music-content/33216/6c49868f.p.2678/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1139,
+    "artist": "Louis Armstrong",
+    "profile": "https://music.yandex.ru/artist/688",
+    "image": "https://avatars.yandex.net/get-music-content/28589/4261660e.p.688/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1140,
+    "artist": "SOFV",
+    "profile": "https://music.yandex.ru/artist/25653126",
+    "image": "https://avatars.yandex.net/get-music-content/20189877/565db870.p.25653126/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1141,
+    "artist": "VESNAEVA",
+    "profile": "https://music.yandex.ru/artist/25487342",
+    "image": "https://avatars.yandex.net/get-music-content/20305588/041c1f51.p.25487342/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1142,
+    "artist": "РАТЬ",
+    "profile": "https://music.yandex.ru/artist/26260614",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1143,
+    "artist": "Settlers",
+    "profile": "https://music.yandex.ru/artist/2378493",
+    "image": "https://avatars.yandex.net/get-music-content/20900757/030b4ee2.p.2378493/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1144,
+    "artist": "Много Луны",
+    "profile": "https://music.yandex.ru/artist/25807248",
+    "image": "https://avatars.yandex.net/get-music-content/20164422/9679b648.p.25807248/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1145,
+    "artist": "Irma",
+    "profile": "https://music.yandex.ru/artist/3168441",
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1146,
+    "artist": "Otyken",
+    "profile": "https://music.yandex.ru/artist/5942226",
+    "image": "https://avatars.yandex.net/get-music-content/14247687/7f4e863f.p.5942226/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1147,
+    "artist": "Eivør",
+    "profile": null,
+    "image": null,
+    "type": "pixel-portrait"
+  },
+  {
+    "id": 1148,
+    "artist": "Green Apelsin",
+    "profile": "https://music.yandex.ru/artist/11161384",
+    "image": "https://avatars.yandex.net/get-music-content/20164422/78d535cf.p.11161384/100x100",
+    "type": "profile-photo"
+  },
+  {
+    "id": 1149,
+    "artist": "AY YOLA",
+    "profile": "https://music.yandex.ru/artist/23765954",
+    "image": "https://avatars.yandex.net/get-music-content/16508792/9ce1133b.p.23765954/100x100",
+    "type": "profile-photo"
+  }
+]

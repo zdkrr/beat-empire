@@ -1,0 +1,900 @@
+{
+  "date": "2026-12-28",
+  "unit": "monthly listeners",
+  "profiles": [
+    {
+      "id": 1000,
+      "artist": "OSA",
+      "listeners": 1128610,
+      "source": "https://music.yandex.ru/artist/9882721"
+    },
+    {
+      "id": 1001,
+      "artist": "урал гайсин",
+      "listeners": 2625368,
+      "source": "https://music.yandex.ru/artist/17457611"
+    },
+    {
+      "id": 1002,
+      "artist": "Джон Гарик",
+      "listeners": 1329831,
+      "source": "https://music.yandex.ru/artist/20626921"
+    },
+    {
+      "id": 1003,
+      "artist": "NEWLIGHTCHILD",
+      "listeners": 1996006,
+      "source": "https://music.yandex.ru/artist/10213190"
+    },
+    {
+      "id": 1004,
+      "artist": "A-THIS 52",
+      "listeners": 7202616,
+      "source": "https://music.yandex.ru/artist/17140829"
+    },
+    {
+      "id": 1005,
+      "artist": "Heronwater",
+      "listeners": 2128537,
+      "source": "https://music.yandex.ru/artist/7883696"
+    },
+    {
+      "id": 1006,
+      "artist": "VILLIAN",
+      "listeners": 7102652,
+      "source": "https://music.yandex.ru/artist/24322167"
+    },
+    {
+      "id": 1007,
+      "artist": "ICEGERGERT",
+      "listeners": 10610711,
+      "source": "https://music.yandex.ru/artist/11307507"
+    },
+    {
+      "id": 1008,
+      "artist": "OG Buda",
+      "listeners": 4949510,
+      "source": "https://music.yandex.ru/artist/5880813"
+    },
+    {
+      "id": 1009,
+      "artist": "MACAN",
+      "listeners": 8514012,
+      "source": "https://music.yandex.ru/artist/3892062"
+    },
+    {
+      "id": 1010,
+      "artist": "FrozEX",
+      "listeners": 23341,
+      "source": "https://music.yandex.ru/artist/6381151"
+    },
+    {
+      "id": 1011,
+      "artist": "TWI#DRILLY",
+      "listeners": 18813,
+      "source": "https://music.yandex.ru/artist/24360562"
+    },
+    {
+      "id": 1012,
+      "artist": "flower016",
+      "listeners": 2389,
+      "source": "https://music.yandex.ru/artist/16895309"
+    },
+    {
+      "id": 1013,
+      "artist": "blankuito",
+      "listeners": 28,
+      "source": "https://music.yandex.ru/artist/26403640"
+    },
+    {
+      "id": 1014,
+      "artist": "ZMRK",
+      "listeners": 27734,
+      "source": "https://music.yandex.ru/artist/8638990"
+    },
+    {
+      "id": 1015,
+      "artist": "POLTABLETKI",
+      "listeners": 324646,
+      "source": "https://music.yandex.ru/artist/4339776"
+    },
+    {
+      "id": 1016,
+      "artist": "kizaru",
+      "listeners": 4014270,
+      "source": "https://music.yandex.ru/artist/3879764"
+    },
+    {
+      "id": 1017,
+      "artist": "TSB",
+      "listeners": 326683,
+      "source": "https://music.yandex.ru/artist/17605075"
+    },
+    {
+      "id": 1018,
+      "artist": "OPT",
+      "listeners": 261890,
+      "source": "https://music.yandex.ru/artist/11414527"
+    },
+    {
+      "id": 1019,
+      "artist": "L9XO",
+      "listeners": 150,
+      "source": "https://music.yandex.ru/artist/13703907"
+    },
+    {
+      "id": 1020,
+      "artist": "Osamason",
+      "listeners": 129276,
+      "source": "https://music.yandex.ru/artist/12803214"
+    },
+    {
+      "id": 1021,
+      "artist": "UnoTheActivist",
+      "listeners": 77930,
+      "source": "https://music.yandex.ru/artist/4473183"
+    },
+    {
+      "id": 1022,
+      "artist": "Homixide Gang",
+      "listeners": 34264,
+      "source": "https://music.yandex.ru/artist/11578931"
+    },
+    {
+      "id": 1023,
+      "artist": "Rich Amiri",
+      "listeners": 243317,
+      "source": "https://music.yandex.ru/artist/8717087"
+    },
+    {
+      "id": 1024,
+      "artist": "Cochise",
+      "listeners": 270581,
+      "source": "https://music.yandex.ru/artist/10937209"
+    },
+    {
+      "id": 1025,
+      "artist": "Trippie Redd",
+      "listeners": 959994,
+      "source": "https://music.yandex.ru/artist/5088800"
+    },
+    {
+      "id": 1026,
+      "artist": "Yeat",
+      "listeners": 864814,
+      "source": "https://music.yandex.ru/artist/6527372"
+    },
+    {
+      "id": 1027,
+      "artist": "Ken Carson",
+      "listeners": 314916,
+      "source": "https://music.yandex.ru/artist/6477910"
+    },
+    {
+      "id": 1028,
+      "artist": "Destroy Lonely",
+      "listeners": 257202,
+      "source": "https://music.yandex.ru/artist/7082166"
+    },
+    {
+      "id": 1029,
+      "artist": "Playboi Carti",
+      "listeners": 1415608,
+      "source": "https://music.yandex.ru/artist/4113580"
+    },
+    {
+      "id": 1030,
+      "artist": "Semo28",
+      "listeners": 45,
+      "source": "https://music.yandex.ru/artist/18005822"
+    },
+    {
+      "id": 1031,
+      "artist": "ASTRO",
+      "listeners": 7,
+      "source": "https://music.yandex.ru/artist/24261895"
+    },
+    {
+      "id": 1032,
+      "artist": "диаскинтест",
+      "listeners": 48057,
+      "source": "https://music.yandex.ru/artist/18617998"
+    },
+    {
+      "id": 1033,
+      "artist": "GH93",
+      "listeners": 5248,
+      "source": "https://music.yandex.ru/artist/23608939"
+    },
+    {
+      "id": 1034,
+      "artist": "Vienna I",
+      "listeners": 47020,
+      "source": "https://music.yandex.ru/artist/9580942"
+    },
+    {
+      "id": 1035,
+      "artist": "ХОПА",
+      "listeners": 18692,
+      "source": "https://music.yandex.ru/artist/6285189"
+    },
+    {
+      "id": 1036,
+      "artist": "Старый Гном",
+      "listeners": 217564,
+      "source": "https://music.yandex.ru/artist/4264557"
+    },
+    {
+      "id": 1037,
+      "artist": "TumaniYO",
+      "listeners": 2276661,
+      "source": "https://music.yandex.ru/artist/5734930"
+    },
+    {
+      "id": 1038,
+      "artist": "Doechii",
+      "listeners": 420416,
+      "source": "https://music.yandex.ru/artist/7334819"
+    },
+    {
+      "id": 1039,
+      "artist": "Miyagi & Эндшпиль",
+      "listeners": 8738576,
+      "source": "https://music.yandex.ru/artist/4611844"
+    },
+    {
+      "id": 1040,
+      "artist": "HOLLYFLAME",
+      "listeners": 6365828,
+      "source": "https://music.yandex.ru/artist/8198857"
+    },
+    {
+      "id": 1041,
+      "artist": "MONA",
+      "listeners": 8622429,
+      "source": "https://music.yandex.ru/artist/16462671"
+    },
+    {
+      "id": 1042,
+      "artist": "NЮ",
+      "listeners": 5029007,
+      "source": "https://music.yandex.ru/artist/6467364"
+    },
+    {
+      "id": 1043,
+      "artist": "BEARWOLF",
+      "listeners": 6680413,
+      "source": "https://music.yandex.ru/artist/21022190"
+    },
+    {
+      "id": 1044,
+      "artist": "Ваня Дмитриенко",
+      "listeners": 6583954,
+      "source": "https://music.yandex.ru/artist/9376188"
+    },
+    {
+      "id": 1045,
+      "artist": "MIA BOYKA",
+      "listeners": 8329539,
+      "source": "https://music.yandex.ru/artist/6767066"
+    },
+    {
+      "id": 1046,
+      "artist": "Zivert",
+      "listeners": 11990917,
+      "source": "https://music.yandex.ru/artist/5007577"
+    },
+    {
+      "id": 1047,
+      "artist": "ANNA ASTI",
+      "listeners": 10197036,
+      "source": "https://music.yandex.ru/artist/15691816"
+    },
+    {
+      "id": 1048,
+      "artist": "Дима Билан",
+      "listeners": 10630718,
+      "source": "https://music.yandex.ru/artist/41110"
+    },
+    {
+      "id": 1049,
+      "artist": "ARTIK & ASTI",
+      "listeners": 12417298,
+      "source": "https://music.yandex.ru/artist/666984"
+    },
+    {
+      "id": 1050,
+      "artist": "Shiny Ruby",
+      "listeners": 259775,
+      "source": "https://music.yandex.ru/artist/8663530"
+    },
+    {
+      "id": 1051,
+      "artist": "LXNER",
+      "listeners": 575115,
+      "source": "https://music.yandex.ru/artist/7992142"
+    },
+    {
+      "id": 1052,
+      "artist": "Logmarin",
+      "listeners": 552165,
+      "source": "https://music.yandex.ru/artist/8605295"
+    },
+    {
+      "id": 1053,
+      "artist": "ADRIAN HIS",
+      "listeners": 84513,
+      "source": "https://music.yandex.ru/artist/19005142"
+    },
+    {
+      "id": 1054,
+      "artist": "TEMNEE",
+      "listeners": 539645,
+      "source": "https://music.yandex.ru/artist/10996869"
+    },
+    {
+      "id": 1055,
+      "artist": "quandor",
+      "listeners": 16132,
+      "source": "https://music.yandex.ru/artist/6423945"
+    },
+    {
+      "id": 1056,
+      "artist": "Loqiemean",
+      "listeners": 898475,
+      "source": "https://music.yandex.ru/artist/4545156"
+    },
+    {
+      "id": 1057,
+      "artist": "Xcho",
+      "listeners": 8486712,
+      "source": "https://music.yandex.ru/artist/7251201"
+    },
+    {
+      "id": 1058,
+      "artist": "Pharaoh",
+      "listeners": 160,
+      "source": "https://music.yandex.ru/artist/749990"
+    },
+    {
+      "id": 1059,
+      "artist": "madk1d",
+      "listeners": 8192206,
+      "source": "https://music.yandex.ru/artist/13992820"
+    },
+    {
+      "id": 1060,
+      "artist": "Ricky Hil",
+      "listeners": 20675,
+      "source": "https://music.yandex.ru/artist/4138911"
+    },
+    {
+      "id": 1061,
+      "artist": "Ro Ransom",
+      "listeners": 352,
+      "source": "https://music.yandex.ru/artist/3750870"
+    },
+    {
+      "id": 1062,
+      "artist": "Ugly God",
+      "listeners": 3466,
+      "source": "https://music.yandex.ru/artist/4639603"
+    },
+    {
+      "id": 1063,
+      "artist": "Lex Luger",
+      "listeners": 88560,
+      "source": "https://music.yandex.ru/artist/1333412"
+    },
+    {
+      "id": 1064,
+      "artist": "LOVV66",
+      "listeners": 3027603,
+      "source": "https://music.yandex.ru/artist/6988798"
+    },
+    {
+      "id": 1065,
+      "artist": "ROCKET",
+      "listeners": 1628093,
+      "source": "https://music.yandex.ru/artist/5625690"
+    },
+    {
+      "id": 1066,
+      "artist": "Yanix",
+      "listeners": 4324653,
+      "source": "https://music.yandex.ru/artist/4462686"
+    },
+    {
+      "id": 1067,
+      "artist": "Future",
+      "listeners": 1278739,
+      "source": "https://music.yandex.ru/artist/18009"
+    },
+    {
+      "id": 1068,
+      "artist": "Travis Scott",
+      "listeners": 946029,
+      "source": "https://music.yandex.ru/artist/999165"
+    },
+    {
+      "id": 1069,
+      "artist": "Big Baby Tape",
+      "listeners": 7009387,
+      "source": "https://music.yandex.ru/artist/5701276"
+    },
+    {
+      "id": 1070,
+      "artist": "74blade",
+      "listeners": 631965,
+      "source": "https://music.yandex.ru/artist/13479629"
+    },
+    {
+      "id": 1071,
+      "artist": "DRAWMEDEATH",
+      "listeners": 149522,
+      "source": "https://music.yandex.ru/artist/13708129"
+    },
+    {
+      "id": 1072,
+      "artist": "NVRVYN",
+      "listeners": 102986,
+      "source": "https://music.yandex.ru/artist/23671667"
+    },
+    {
+      "id": 1073,
+      "artist": "aeropixel",
+      "listeners": 121,
+      "source": "https://music.yandex.ru/artist/27094562"
+    },
+    {
+      "id": 1074,
+      "artist": "NIGYL",
+      "listeners": 1570677,
+      "source": "https://music.yandex.ru/artist/16782935"
+    },
+    {
+      "id": 1075,
+      "artist": "KIRXSHA",
+      "listeners": 373671,
+      "source": "https://music.yandex.ru/artist/19681143"
+    },
+    {
+      "id": 1076,
+      "artist": "LXSTURY",
+      "listeners": 183354,
+      "source": "https://music.yandex.ru/artist/15668961"
+    },
+    {
+      "id": 1077,
+      "artist": "KILLERNXVA",
+      "listeners": 57388,
+      "source": "https://music.yandex.ru/artist/22057513"
+    },
+    {
+      "id": 1078,
+      "artist": "REA4E",
+      "listeners": 109408,
+      "source": "https://music.yandex.ru/artist/17292585"
+    },
+    {
+      "id": 1079,
+      "artist": "NUEKI",
+      "listeners": 629642,
+      "source": "https://music.yandex.ru/artist/11175741"
+    },
+    {
+      "id": 1080,
+      "artist": "1NZZiDENT",
+      "listeners": 3453710,
+      "source": "https://music.yandex.ru/artist/17936782"
+    },
+    {
+      "id": 1081,
+      "artist": "Police In Paris",
+      "listeners": 1829132,
+      "source": "https://music.yandex.ru/artist/21518729"
+    },
+    {
+      "id": 1082,
+      "artist": "kvmly",
+      "listeners": 3590541,
+      "source": "https://music.yandex.ru/artist/19653299"
+    },
+    {
+      "id": 1083,
+      "artist": "Astradreamer",
+      "listeners": 1291916,
+      "source": "https://music.yandex.ru/artist/20924547"
+    },
+    {
+      "id": 1084,
+      "artist": "Izzamuzzic",
+      "listeners": 2375744,
+      "source": "https://music.yandex.ru/artist/4477099"
+    },
+    {
+      "id": 1085,
+      "artist": "LONOWN",
+      "listeners": 2122516,
+      "source": "https://music.yandex.ru/artist/17590207"
+    },
+    {
+      "id": 1086,
+      "artist": "NBSPLV",
+      "listeners": 2075621,
+      "source": "https://music.yandex.ru/artist/5466847"
+    },
+    {
+      "id": 1087,
+      "artist": "Justice",
+      "listeners": 3756028,
+      "source": "https://music.yandex.ru/artist/54408"
+    },
+    {
+      "id": 1088,
+      "artist": "The Chemical Brothers",
+      "listeners": 2197834,
+      "source": "https://music.yandex.ru/artist/82159"
+    },
+    {
+      "id": 1089,
+      "artist": "The Prodigy",
+      "listeners": 2391816,
+      "source": "https://music.yandex.ru/artist/12674"
+    },
+    {
+      "id": 1090,
+      "artist": "supwel",
+      "listeners": 894828,
+      "source": "https://music.yandex.ru/artist/12841054"
+    },
+    {
+      "id": 1091,
+      "artist": "Marshal Soul",
+      "listeners": 811043,
+      "source": "https://music.yandex.ru/artist/25880562"
+    },
+    {
+      "id": 1092,
+      "artist": "Shifty Brent",
+      "listeners": 502372,
+      "source": "https://music.yandex.ru/artist/24834266"
+    },
+    {
+      "id": 1093,
+      "artist": "DJ DANI WOO",
+      "listeners": 731087,
+      "source": "https://music.yandex.ru/artist/23187960"
+    },
+    {
+      "id": 1094,
+      "artist": "M'Dee",
+      "listeners": 935249,
+      "source": "https://music.yandex.ru/artist/1023815"
+    },
+    {
+      "id": 1095,
+      "artist": "JMSN",
+      "listeners": 2416007,
+      "source": "https://music.yandex.ru/artist/1141213"
+    },
+    {
+      "id": 1096,
+      "artist": "By Индия",
+      "listeners": 6208651,
+      "source": "https://music.yandex.ru/artist/8809832"
+    },
+    {
+      "id": 1097,
+      "artist": "Keyshia Cole",
+      "listeners": 32649,
+      "source": "https://music.yandex.ru/artist/3544"
+    },
+    {
+      "id": 1098,
+      "artist": "Rihanna",
+      "listeners": 5672758,
+      "source": "https://music.yandex.ru/artist/3477"
+    },
+    {
+      "id": 1099,
+      "artist": "The Weeknd",
+      "listeners": 6019652,
+      "source": "https://music.yandex.ru/artist/611169"
+    },
+    {
+      "id": 1100,
+      "artist": "TRITIA",
+      "listeners": 1986271,
+      "source": "https://music.yandex.ru/artist/5379284"
+    },
+    {
+      "id": 1101,
+      "artist": "7Б",
+      "listeners": 3300840,
+      "source": "https://music.yandex.ru/artist/41213"
+    },
+    {
+      "id": 1102,
+      "artist": "Танцы Минус",
+      "listeners": 3299058,
+      "source": "https://music.yandex.ru/artist/41050"
+    },
+    {
+      "id": 1103,
+      "artist": "Смысловые Галлюцинации",
+      "listeners": 2798016,
+      "source": "https://music.yandex.ru/artist/41051"
+    },
+    {
+      "id": 1104,
+      "artist": "Мумий Тролль",
+      "listeners": 4494526,
+      "source": "https://music.yandex.ru/artist/41098"
+    },
+    {
+      "id": 1105,
+      "artist": "Звери",
+      "listeners": 5051715,
+      "source": "https://music.yandex.ru/artist/156427"
+    },
+    {
+      "id": 1106,
+      "artist": "Сплин",
+      "listeners": 4955639,
+      "source": "https://music.yandex.ru/artist/161243"
+    },
+    {
+      "id": 1107,
+      "artist": "ДДТ",
+      "listeners": 3676168,
+      "source": "https://music.yandex.ru/artist/358612"
+    },
+    {
+      "id": 1108,
+      "artist": "Nautilus Pompilius",
+      "listeners": 5251972,
+      "source": "https://music.yandex.ru/artist/41138"
+    },
+    {
+      "id": 1109,
+      "artist": "КИНО",
+      "listeners": 7537498,
+      "source": "https://music.yandex.ru/artist/41075"
+    },
+    {
+      "id": 1110,
+      "artist": "CUPSIZE",
+      "listeners": 1926247,
+      "source": "https://music.yandex.ru/artist/10946087"
+    },
+    {
+      "id": 1111,
+      "artist": "БРЕДИШЬ",
+      "listeners": 846904,
+      "source": "https://music.yandex.ru/artist/12374677"
+    },
+    {
+      "id": 1112,
+      "artist": "Essecer",
+      "listeners": 794658,
+      "source": "https://music.yandex.ru/artist/23776931"
+    },
+    {
+      "id": 1113,
+      "artist": "Джизус",
+      "listeners": 1464558,
+      "source": "https://music.yandex.ru/artist/6285536"
+    },
+    {
+      "id": 1114,
+      "artist": "Lumen",
+      "listeners": 1131248,
+      "source": "https://music.yandex.ru/artist/41123"
+    },
+    {
+      "id": 1115,
+      "artist": "Animal ДжаZ",
+      "listeners": 1359405,
+      "source": "https://music.yandex.ru/artist/188970"
+    },
+    {
+      "id": 1116,
+      "artist": "Skillet",
+      "listeners": 1664493,
+      "source": "https://music.yandex.ru/artist/49258"
+    },
+    {
+      "id": 1117,
+      "artist": "Evanescence",
+      "listeners": 2061251,
+      "source": "https://music.yandex.ru/artist/110173"
+    },
+    {
+      "id": 1118,
+      "artist": "Muse",
+      "listeners": 1559022,
+      "source": "https://music.yandex.ru/artist/12048"
+    },
+    {
+      "id": 1119,
+      "artist": "Nirvana",
+      "listeners": 3544249,
+      "source": "https://music.yandex.ru/artist/9262"
+    },
+    {
+      "id": 1120,
+      "artist": "SlawikXSound",
+      "listeners": 1365616,
+      "source": "https://music.yandex.ru/artist/25866428"
+    },
+    {
+      "id": 1121,
+      "artist": "Dan Korshunov",
+      "listeners": 3693891,
+      "source": "https://music.yandex.ru/artist/5040985"
+    },
+    {
+      "id": 1122,
+      "artist": "KASIMOFF",
+      "listeners": 4233907,
+      "source": "https://music.yandex.ru/artist/19243678"
+    },
+    {
+      "id": 1123,
+      "artist": "D.HASH",
+      "listeners": 3530858,
+      "source": "https://music.yandex.ru/artist/10794968"
+    },
+    {
+      "id": 1124,
+      "artist": "ONEIL",
+      "listeners": 4725311,
+      "source": "https://music.yandex.ru/artist/9987979"
+    },
+    {
+      "id": 1125,
+      "artist": "KILLTEQ",
+      "listeners": 3977593,
+      "source": "https://music.yandex.ru/artist/10794972"
+    },
+    {
+      "id": 1126,
+      "artist": "Little Big",
+      "listeners": 2018550,
+      "source": "https://music.yandex.ru/artist/1280361"
+    },
+    {
+      "id": 1127,
+      "artist": "DJ SMASH",
+      "listeners": 5596349,
+      "source": "https://music.yandex.ru/artist/155946"
+    },
+    {
+      "id": 1128,
+      "artist": "INNA",
+      "listeners": 3898264,
+      "source": "https://music.yandex.ru/artist/170642"
+    },
+    {
+      "id": 1129,
+      "artist": "David Guetta",
+      "listeners": 6681459,
+      "source": "https://music.yandex.ru/artist/452"
+    },
+    {
+      "id": 1130,
+      "artist": "Your Bunny Wrote",
+      "listeners": 644825,
+      "source": "https://music.yandex.ru/artist/8595612"
+    },
+    {
+      "id": 1131,
+      "artist": "Solene Noir",
+      "listeners": 357487,
+      "source": "https://music.yandex.ru/artist/24361005"
+    },
+    {
+      "id": 1132,
+      "artist": "Fausto Papetti",
+      "listeners": 535653,
+      "source": "https://music.yandex.ru/artist/220025"
+    },
+    {
+      "id": 1133,
+      "artist": "Ирина Отиева",
+      "listeners": 434502,
+      "source": "https://music.yandex.ru/artist/233565"
+    },
+    {
+      "id": 1134,
+      "artist": "Melody Gardot",
+      "listeners": 885048,
+      "source": "https://music.yandex.ru/artist/2391"
+    },
+    {
+      "id": 1135,
+      "artist": "Diana Krall",
+      "listeners": 439309,
+      "source": "https://music.yandex.ru/artist/2885"
+    },
+    {
+      "id": 1136,
+      "artist": "Norah Jones",
+      "listeners": 629458,
+      "source": "https://music.yandex.ru/artist/593"
+    },
+    {
+      "id": 1137,
+      "artist": "Nina Simone",
+      "listeners": 683875,
+      "source": "https://music.yandex.ru/artist/8616"
+    },
+    {
+      "id": 1138,
+      "artist": "Ella Fitzgerald",
+      "listeners": 1644175,
+      "source": "https://music.yandex.ru/artist/2678"
+    },
+    {
+      "id": 1139,
+      "artist": "Louis Armstrong",
+      "listeners": 1182640,
+      "source": "https://music.yandex.ru/artist/688"
+    },
+    {
+      "id": 1140,
+      "artist": "SOFV",
+      "listeners": 614400,
+      "source": "https://music.yandex.ru/artist/25653126"
+    },
+    {
+      "id": 1141,
+      "artist": "VESNAEVA",
+      "listeners": 275564,
+      "source": "https://music.yandex.ru/artist/25487342"
+    },
+    {
+      "id": 1142,
+      "artist": "РАТЬ",
+      "listeners": 427998,
+      "source": "https://music.yandex.ru/artist/26260614"
+    },
+    {
+      "id": 1143,
+      "artist": "Settlers",
+      "listeners": 2568244,
+      "source": "https://music.yandex.ru/artist/2378493"
+    },
+    {
+      "id": 1144,
+      "artist": "Много Луны",
+      "listeners": 263975,
+      "source": "https://music.yandex.ru/artist/25807248"
+    },
+    {
+      "id": 1145,
+      "artist": "Irma",
+      "listeners": 2117564,
+      "source": "https://music.yandex.ru/artist/3168441"
+    },
+    {
+      "id": 1146,
+      "artist": "Otyken",
+      "listeners": 118167,
+      "source": "https://music.yandex.ru/artist/5942226"
+    },
+    {
+      "id": 1148,
+      "artist": "Green Apelsin",
+      "listeners": 987060,
+      "source": "https://music.yandex.ru/artist/11161384"
+    },
+    {
+      "id": 1149,
+      "artist": "AY YOLA",
+      "listeners": 2708415,
+      "source": "https://music.yandex.ru/artist/23765954"
+    }
+  ]
+}

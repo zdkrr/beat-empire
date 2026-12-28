@@ -1,0 +1,9 @@
+/build/
+/sdk/
+/signing/
+.env
+.env.*
+*.keystore
+*.jks
+*.pem
+/*.apk
