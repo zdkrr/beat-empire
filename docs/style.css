@@ -92,3 +92,7 @@ h1 span{display:block;color:var(--blue)}
 .platform .windows:hover{background:#203e6e}
 .download-note{font-size:15px;margin-top:28px;max-width:60ch;color:var(--mute)}
 .download .code{margin-top:18px}
+
+.download-help{display:grid;gap:12px;max-width:60ch;margin:29px auto 0;color:var(--mute);font-size:15px}
+.download-help a{color:#a9c5ff;text-underline-offset:3px}
+.download-options .windows::before{animation-delay:1.55s}
