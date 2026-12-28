@@ -17,7 +17,7 @@ function playPad(key,volume=1,octave=1){
  }catch(e){}
 }
 function beginPractice(){
- if(!genreUnlocked(S.genre)||S.jobs.filter(j=>j.type==='beat').length>=prodSlots()||S.beats.length>=24)return result(fail('Проверь свободное место в студии и каталоге'),false);
+ if(!genreUnlocked(S.genre)||manualBeatJobs().length>=prodSlots()||!availableBeatSpace())return result(fail('Проверь свободное место в студии и каталоге'),false);
  const index=(S.exerciseIndex??S.made)%exercises.length;
  practice={index,genre:S.genre,seq:[],levels:[45,45,45],errors:0};openSheet('Собери бит','<div id="practice"></div>');practiceView();
 }
@@ -33,6 +33,6 @@ function practiceAction(key){
  const [kind,,data,targets]=exercises[p.index];
  if(targets){if(!targets.every((x,i)=>Math.abs(x-p.levels[i])<=5)){p.errors++;notify('Подстрой уровни до ±5 от цели','bad');return;}}
  else{const seq=Array.isArray(data)?data:data.split(' '),chord=kind==='Аккорд';playPad(key);if(chord&&p.seq.includes(key))return;if(chord?!seq.includes(key):key!==seq[p.seq.length]){p.errors++;practiceView();return;}p.seq.push(key);if(p.seq.length<seq.length){practiceView();return;}if(chord)seq.forEach((v,i)=>playPad(v,.65,keysNat.indexOf(v)<keysNat.indexOf(seq[0])?2:1));}
- const q=Math.max(-5,9-p.errors*3),r=beginBeat(p.genre,false,q);if(r.ok){S.exerciseIndex=(p.index+1)%exercises.length;saveGame();r.text='Бит в работе · качество '+signed(q);}practice=null;result(r);
+ const q=Math.max(-5,9-p.errors*3),r=beginBeat(p.genre,false,q);if(r.ok){S.exerciseIndex=(p.index+1)%exercises.length;saveGame();r.text='Бит в работе · навык растёт после завершения';}practice=null;result(r);
 }
 document.addEventListener('input',e=>{if(!practice||e.target.dataset.level===undefined)return;const i=+e.target.dataset.level;practice.levels[i]=+e.target.value;$('level'+i).textContent=e.target.value;$('meter'+i).style.height=e.target.value+'%';});
