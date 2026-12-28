@@ -7,3 +7,6 @@
 *.jks
 *.pem
 /*.apk
+
+/windows/assets/
+/*.exe
