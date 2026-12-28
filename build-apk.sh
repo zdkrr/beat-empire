@@ -18,5 +18,5 @@ javac -source 8 -target 8 -encoding UTF-8 -classpath "$JAR" -d build/classes src
 : "${BEAT_KS_PASS:?Set keystore password in environment}"
 : "${BEAT_KEY_PASS:?Set key password in environment}"
 export BEAT_KS_PASS BEAT_KEY_PASS
-"$BT/apksigner" sign --ks "$BEAT_KEYSTORE" --ks-pass env:BEAT_KS_PASS --key-pass env:BEAT_KEY_PASS --out beat-empire-v1.3.0.apk build/aligned.apk
-"$BT/apksigner" verify --verbose beat-empire-v1.3.0.apk
+"$BT/apksigner" sign --ks "$BEAT_KEYSTORE" --ks-pass env:BEAT_KS_PASS --key-pass env:BEAT_KEY_PASS --out beat-empire-v1.4.0.apk build/aligned.apk
+"$BT/apksigner" verify --verbose beat-empire-v1.4.0.apk
