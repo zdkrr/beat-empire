@@ -79,7 +79,7 @@ h1 span{display:block;color:var(--blue)}
 .download-note{font-size:17px;color:#d9e3f7;max-width:48ch;margin:20px auto 0}
 @media(min-width:760px){.details-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 64px}.team-inner{grid-template-columns:1fr 1fr;gap:70px}.work-options article:first-child{padding-top:0;border-top:0}}
 
-.feature-icon{display:inline-block;width:25px;height:25px;flex:none;color:var(--blue)}
+.feature-icon{display:inline-block;width:25px;height:25px;flex:none;color:var(--blue);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tracks h3,.details-grid h3,.work-options h3{display:flex;align-items:center;gap:12px}
 .tracks p,.details-grid article p,.work-options article p{padding-left:37px}
 .team h2{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
