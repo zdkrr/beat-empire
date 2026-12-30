@@ -1,0 +1,32 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const storage={};const c=vm.createContext({console,assert,localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v}});
+vm.runInContext(fs.readFileSync('src/assets/game.js','utf8'),c);
+vm.runInContext(`{
+  const rng=Math.random;
+  function use(...numbers){Math.random=()=>numbers.length?numbers.shift():.5;}
+  S=fresh();S.stageName='Tester'; S.money=50;
+  assert.equal(firstSoloCost(),50);assert(!discoveryTick());
+  S.beats=[{id:500,genre:0,title:'Демо',quality:400}];assert(startTrack(500,null,'Дебют').ok);assert.equal(S.money,0);
+  assert.equal(firstSoloCost(),55);S.t=S.jobs[0].end;releaseJob(S.jobs.shift());
+  assert(!discoveryTick());S.t+=45;assert(discoveryTick());
+  const invite=Object.values(S.conversations).find(x=>x.invite?.discovered).invite;
+  assert.equal(invite.source,S.tracks[0].id);assert.equal(invite.releaseTitle,'Дебют');
+  assert(!discoveryTick());
+  S=fresh();S.stageName='Tester';S.money=29;
+  const a=S.artists.find(a=>!a.starter),t={id:501,title:'Первый трек',genre:a.genre,streams:900,created:0};
+  S.beats=[{id:521,title:'Точное попадание',genre:a.genre,quality:450},{id:522,title:'Другой бит',genre:a.genre,quality:320}];
+  use(.10,.1,.1,.1);assert(offerDiscoveredFit(a,t));let inv=conversation(a.id).invite;
+  assert.equal(inv.mode,'specific');assert.equal(inv.ownId,521);assert.equal(inv.promoFormat,1);
+  assert(!respondInvite(a.id,'accept',522,'Промо-фит').ok);assert(!respondInvite(a.id,'accept',521,'Промо-фит').ok);assert.equal(S.money,29);
+  S.money=90;assert(respondInvite(a.id,'accept',521,'Промо-фит').ok);assert.equal(S.money,60);assert.equal(S.clips.length,0);
+  saveGame();loadGame();let job=S.jobs.shift();assert.equal(job.promoFormat,1);S.t=job.end;releaseJob(job);
+  assert.equal(S.tracks[0].posts,1);assert.equal(S.tracks[0].promoSpent,30);assert.equal(S.clips.length,1);assert.equal(S.money,60);
+  assert.equal(S.ledger.filter(x=>x.text.includes('Предоплата промо')).length,1);
+  const b=S.artists.find(x=>x.id!==a.id&&!x.starter);use(.9,.9);offerDiscoveredFit(b,t);
+  assert.equal(conversation(b.id).invite.mode,'any');const cash=S.money;assert(respondInvite(b.id,'decline').ok);assert.equal(S.money,cash);
+  const newcomer=S.artists.find(x=>x.starter);newcomer.fans=140;assert.equal(industryNews(newcomer,'тихий релиз','release'),null);
+  assert.equal(lifeOptions(newcomer).length,0);assert.equal(industryNews(newcomer,'Решение лейбла','scandal',null,true).scope,'label');
+  newcomer.fans=160000;newcomer.releases=[{streams:100000,created:S.t}];assert(lifeOptions(newcomer).some(x=>x[0].includes('мерча')));
+  console.log('PASS first track at $50, organic invitation, exact and any beats, promo prepayment/release, save, gated news');
+  Math.random=rng;
+}`,c);

@@ -66,7 +66,7 @@ function genreCount(){return GENRES.filter((_,g)=>genreUnlocked(g)).length;}
 function labelListeners(){const streams=S.tracks.reduce((n,t)=>n+(Number(t.streams)||0)*(t.album?1.85:1),0);return streams>0?Math.max(1,Math.round(streams**.88)):0;}
 const PRODUCERS=[["erdo",0,460,115,57],["elisha",0,680,165,73],["Amin Swearlow",0,820,200,82],["NIgma prod.",1,340,90,49],["TSB",1,570,140,65],["YOUNG PLUCK BEATZ",1,740,180,77],["CAKEBOY",2,830,200,83],["baggo",2,540,135,63],["prod.by.gash",2,690,170,73],["ELPRESBOY",3,510,125,61],["DJ Premier",3,870,210,86],["The Alchemist",3,790,190,80],["Slava Marlow",4,870,210,86],["Fargo",4,920,220,89],["Галат",4,650,160,70],["dexey!",5,850,205,84],["daybytheday1",5,590,145,66],["Bryte",5,700,170,74],["youngslashprod",6,800,195,81],["Aarne",6,940,225,91],["Waves B",6,690,170,73],["tainiykick",6,760,185,78],["Lastfragment",7,480,120,59],["DVRST",7,880,210,87],["Nateki",7,640,155,70],["nowaycvv",8,770,185,79],["Øneheart",8,900,215,88],["SLAMER LIM",8,570,140,65],["Padillion",9,720,175,75],["notna",9,640,155,70],["Geraprosto",9,490,125,59],["Найтн",10,560,140,64],["Илья JazzOFF",10,680,165,73],["White Punk",10,860,210,85],["Мура",11,570,140,65],["demarcxx",11,740,180,77],["Kolya Funk",12,830,200,83],["DJ GRIZLI",12,650,160,70],["Alex Davia",12,750,180,78],["Гасан Багиров",13,810,195,82],["Алиса Бендер",13,590,145,66],["Ярослав Сапожинский",13,690,170,73],["Владимир Осинский",14,850,205,84],["Павел Паньковский",14,630,155,69],["Кирилл Шульдешов",14,510,125,61]].map(([name,genre,quality,salary,duration],i)=>({id:5000+i,name,genre,quality,salary,duration,fee:Math.round((salary*.85+15)/5)*5}));
 const PRODUCER_MIN_TERM=90,PRODUCER_MAX_TERM=900;
-function fresh(){return {v:3,career16:true,awards:[],awardPeriod:0,awardsBoost:0,tours:[],tourManager:false,analytics:[],moreUnlocks:{},balance10:true,quality1000:true,producerContracts14:true,personalMade:0,producerPurchases:{},tutorialStep:0,seenUnlocks:{},producerTeam:[],campaignUnlocked:false,ledger:[],promoPlans:[],quiet:true,manager:null,requestAfter:0,industry:[],labelClips:[],labelViews:0,labelPosts:0,personalViews:0,fanViews:0,personalLikes:0,labelLikes:0,fanLikes:0,labelRep:0,labelPaid:0,labelPending:0,loyalty:0,questReady:{},cleanInbox:true,questRewards:{},questNotifications:[],genreSkill:1,learnedGenres:[],conversations:{},beatCredits:[],freeReady:0,money:0,rep:0,followers:0,t:0,quarter:0,pending:0,paid:0,lastPay:0,history:[],stage:0,equipment:[],staff:{engineer:false},genre:0,beats:[],jobs:[],tracks:[],clips:[],artists:newArtists(),legacyArtists:[],trend:0,trendUntil:420,seq:0,sold:0,made:0,totalStreams:0,ugc:0,notifications:[],won:false,career:1,stageName:'',label:'',onboarded:false,sfx:true};}
+function fresh(){return {v:3,newsDemand181:true,career16:true,awards:[],awardPeriod:0,awardsBoost:0,tours:[],tourManager:false,analytics:[],moreUnlocks:{},balance10:true,quality1000:true,producerContracts14:true,personalMade:0,producerPurchases:{},tutorialStep:0,seenUnlocks:{},producerTeam:[],campaignUnlocked:false,ledger:[],promoPlans:[],quiet:true,manager:null,requestAfter:0,industry:[],labelClips:[],labelViews:0,labelPosts:0,personalViews:0,fanViews:0,personalLikes:0,labelLikes:0,fanLikes:0,labelRep:0,labelPaid:0,labelPending:0,loyalty:0,questReady:{},cleanInbox:true,questRewards:{},questNotifications:[],genreSkill:1,learnedGenres:[],conversations:{},beatCredits:[],freeReady:0,money:0,rep:0,followers:0,t:0,quarter:0,pending:0,paid:0,lastPay:0,history:[],stage:0,equipment:[],staff:{engineer:false},genre:0,beats:[],jobs:[],tracks:[],clips:[],artists:newArtists(),legacyArtists:[],trend:0,trendUntil:420,seq:0,sold:0,made:0,totalStreams:0,ugc:0,notifications:[],won:false,career:1,stageName:'',label:'',onboarded:false,sfx:true};}
 let S=fresh();
 function migrate(old){const now=Object.assign(fresh(),old,{v:3,artists:newArtists(),legacyArtists:[],onboarded:false,sfx:true,label:old.label==='INDEPENDENT'?'':old.label||''});const map={};for(const a of old.artists||[]){const n=now.artists.find(x=>x.name.toLowerCase()===a.name.toLowerCase());if(n){map[a.id]=n.id;n.signed=!!a.signed;n.collabs=a.collabs||0;}else{const legacy={...a,id:3000+a.id};map[a.id]=legacy.id;now.legacyArtists.push(legacy);}}for(const t of now.tracks)if(t.aid!==null)t.aid=map[t.aid]??null;for(const j of now.jobs){if(j.type==='record'&&j.aid!==null)j.aid=map[j.aid]??null;if(j.type==='beat'){const left=Math.max(1,j.end-now.t);j.end=now.t+Math.min(left,10);j.duration=10;}}return now;}
 function upgradeSave(old){
@@ -116,8 +116,18 @@ function upgradeSave(old){
       if(c.count)next.push(c);else if(left)state.money+=Math.round(p.salary*left/120);
     }state.producerTeam=next;state.producerContracts14=true;
   }
+  if(!old.newsDemand181){
+    const artists=new Map([...state.artists,...state.legacyArtists].map(a=>[a.id,a]));
+    state.industry=(state.industry||[]).filter(n=>{
+      const a=artists.get(n.id),other=artists.get(n.other);if(!a)return false;
+      if(/мерч|винил|тур|оркестр|фестиваль|фестивале/i.test(n.text))return newsMetrics(a,state.t).listeners>=60000;
+      return newsEligible(a,n.type,other,state.t);
+    });
+    state.newsDemand181=true;
+  }
   state.ledger=Array.isArray(state.ledger)?state.ledger:[];state.promoPlans=Array.isArray(state.promoPlans)?state.promoPlans:[];state.campaignUnlocked=!!(state.campaignUnlocked||state.totalStreams>=1000||state.tracks.reduce((n,t)=>n+(t.streams||0),0)>=1000||state.tracks.some(t=>t.campaign)||state.promoPlans.some(p=>p.kind==='own'));
-  if(state.manager){state.manager.autoBudget??=0;state.manager.reserve??=0;state.manager.autoSpent??=0;state.manager.autoQuarter??=state.quarter;}
+  if(state.promoPlans.length){const count=state.promoPlans.length;state.ledger.unshift({id:++state.seq,text:"Обновление 1.7 · отменены незапущенные планы промо: "+count,amount:0,type:"decision",t:state.t});state.promoPlans=[];}
+  if(state.manager){state.manager.autoBudget=0;state.manager.reserve=0;state.manager.autoSpent=0;}
   for(const a of state.artists){if(a.signed){a.contractEnd??=0;a.contractTerm??=0;a.singleInterval??=180;a.nextSingle??=state.t+a.singleInterval;}}
   if(!old.career16){state.trendUntil=Math.max(state.trendUntil||0,state.t+300);state.awardPeriod=Math.floor(state.t/600);for(const t of state.tracks){if(t.album)for(const [i,x] of t.album.entries())x.streams=Math.floor(t.streams/t.album.length)+(i<t.streams%t.album.length?1:0);t.analyticsStart=t.streams||0;}state.career16=true;}
   return state;
@@ -126,31 +136,20 @@ function loadGame(){try{const raw=(typeof AndroidStore!=='undefined'&&AndroidSto
 function saveGame(sync=false){try{const val=JSON.stringify(S);if(typeof AndroidStore!=='undefined'){if(sync&&AndroidStore.saveNow)AndroidStore.saveNow(val);else AndroidStore.save(val);}else localStorage.setItem('beat-empire-v3',val);}catch(e){}}
 
 const uid=()=>++S.seq,bonus=k=>S.equipment.reduce((n,id)=>n+(EQUIP[id].kind===k?EQUIP[id].v:0),0),prodSlots=()=>1+bonus('slots'),recordSlots=()=>1+(S.staff.engineer?1:0),beatBy=id=>S.beats.find(x=>x.id===+id),trackBy=id=>S.tracks.find(x=>x.id===+id),artistBy=id=>S.artists.find(x=>x.id===+id)||S.legacyArtists.find(x=>x.id===+id),repAdjust=v=>S.rep=clamp(Math.round(S.rep+v),-100,100);
-function note(text,type='info'){S.notifications.unshift({text,type,t:S.t});S.notifications=S.notifications.slice(0,40);if(typeof onNotice==='function'&&(!S.quiet||type==='hot'||(type==='good'&&S.t>=(S.noticeAfter||0)))){S.noticeAfter=S.t+12;onNotice(text,type);}}
+function note(text,type='info',sound){S.notifications.unshift({text,type,t:S.t});S.notifications=S.notifications.slice(0,40);if(typeof onNotice==='function'&&(!S.quiet||type==='hot'||(type==='good'&&S.t>=(S.noticeAfter||0)))){S.noticeAfter=S.t+12;onNotice(text,type,sound);}}
 function journal(text,amount=0,type='decision'){S.ledger.unshift({id:uid(),text,amount:Math.round(amount*100)/100,type,t:S.t});S.ledger.length=Math.min(100,S.ledger.length);}
-function reservedPromo(){return S.promoPlans.reduce((n,p)=>n+p.cost,0);}
+function reservedPromo(){return 0;}
 function labelUnlocked(){return !!(S.label||S.manager||[...S.artists,...S.legacyArtists].some(a=>a.signed));}
-function campaignsUnlocked(){return !!(S.campaignUnlocked||S.totalStreams>=1000||S.tracks.some(t=>t.campaign)||S.promoPlans.some(p=>p.kind==='own'));}
-function freeCash(){return Math.max(0,S.money-reservedPromo());}
-function financialSummary(){const all=[...S.artists,...S.legacyArtists];return {cash:S.money,reserved:reservedPromo(),free:freeCash(),pending:S.pending,labelPending:S.labelPending,debt:all.reduce((n,a)=>n+(a.debt||0),0),next:120-S.t%120,active:S.tracks.filter(t=>campaignActive(t)).length+all.reduce((n,a)=>n+(a.releases||[]).filter(t=>t.promo?.end>S.t).length,0)+S.beatCredits.filter(t=>t.promo?.end>S.t).length};}
-function releaseQueue(){return [...S.jobs.filter(j=>j.type==='record').map(j=>({kind:'record',id:j.id,title:j.title,artist:j.aid==null?stageName():j.outside?artistBy(j.aid)?.name+' × '+stageName():stageName()+' × '+artistBy(j.aid)?.name,due:j.end,aid:j.aid,album:!!j.album,invited:!!j.invited,outside:!!j.outside})),...S.beatCredits.filter(c=>!c.launched&&c.releaseAt>S.t).map(c=>({kind:'credit',id:c.id,title:c.title,artist:c.artist,due:c.releaseAt,aid:c.aid}))].sort((a,b)=>a.due-b.due);}
-function shiftRelease(kind,id,delay){delay=Number(delay);if(![30,60,120].includes(delay))return fail('Выбери срок');const q=releaseQueue().find(x=>x.kind===kind&&x.id===+id);if(!q)return fail('Релиз уже вышел');const entity=kind==='record'?S.jobs.find(j=>j.id===q.id):S.beatCredits.find(c=>c.id===q.id),key=kind==='record'?'end':'releaseAt';entity[key]+=delay;
- const list=releaseQueue();const involved=x=>x.kind==='record'?['player',...(x.aid==null?[]:[x.aid])]:[x.aid];const last=new Map();for(const x of list){const ids=involved(x),due=Math.max(x.due,...ids.map(a=>(last.get(a)??-60)+60));const e=x.kind==='record'?S.jobs.find(j=>j.id===x.id):S.beatCredits.find(c=>c.id===x.id);e[x.kind==='record'?'end':'releaseAt']=due;for(const a of ids)last.set(a,due);}
- journal('Отложен релиз «'+q.title+'» на '+delay+' сек.');saveGame();return ok('График обновлён');}
-function plannedPromoTarget(kind,id,aid){return kind==='own'?trackBy(id):labelCatalog(artistBy(aid)||{id:-1}).find(t=>t.id===+id);}
-function planPromo(kind,id,aid,plan,delay,song){if(kind==='own'&&!campaignsUnlocked())return fail('Кампании откроются после 1 000 стримов');delay=Number(delay);plan=Number(plan);if(![30,60,120].includes(delay))return fail('Выбери время');const t=plannedPromoTarget(kind,id,aid),p=(kind==='own'?CAMPAIGNS:LABEL_PROMO)[plan];if(!['own','label'].includes(kind)||!t||!p||kind==='label'&&!artistBy(aid)?.signed)return fail('Релиз недоступен');if(S.promoPlans.some(x=>x.kind===kind&&x.tid===+id))return fail('У трека уже есть план');const cost=kind==='own'?campaignCost(t,p):p[1];if(freeCash()<cost)return fail('Свободных денег недостаточно · отмени или перенеси другие планы');const due=Math.max(S.t+delay,(kind==='own'?t.campaign:t.promo)?.end||0);S.promoPlans.push({id:uid(),kind,tid:+id,aid:+aid,plan,due,cost,song:song!==''&&song!=null&&t.album?.[+song]?+song:null,title:t.title});journal('Запланировано промо «'+t.title+'» · резерв $'+cost);saveGame();return ok('Бюджет зарезервирован');}
-function movePromoPlan(id,delay){const p=S.promoPlans.find(x=>x.id===+id);delay=Number(delay);if(!p||![30,60,120].includes(delay))return fail('План недоступен');p.due+=delay;journal('Перенос промо «'+p.title+'» на '+delay+' сек.');saveGame();return ok('Промо перенесено без дополнительной оплаты');}
-function cancelPromoPlan(id){const p=S.promoPlans.find(x=>x.id===+id);if(!p)return fail('План закрыт');S.promoPlans=S.promoPlans.filter(x=>x!==p);journal('План отменён · освобождено $'+p.cost+' · «'+p.title+'»');saveGame();return ok('Резерв освобождён');}
-function plannedPromoTick(){for(const p of [...S.promoPlans]){if(p.due>S.t)continue;const t=plannedPromoTarget(p.kind,p.tid,p.aid);if(t&&(p.kind==='own'?campaignActive(t):t.promo?.end>S.t)){p.due=(p.kind==='own'?t.campaign:t.promo).end;continue;}S.promoPlans=S.promoPlans.filter(x=>x!==p);const r=p.kind==='own'?startCampaign(p.tid,p.plan):labelPromo(p.aid,p.tid,p.plan,p.song);if(!r.ok){journal('План не запущен · «'+p.title+'» · '+r.text);note('План отменён: '+p.title+' · резерв возвращён','hot');}}}
+function campaignsUnlocked(){return !!(S.campaignUnlocked||questMetrics().streams>=1000||S.tracks.some(t=>t.campaign));}
+function freeCash(){return Math.max(0,S.money);}
+function financialSummary(){const all=[...S.artists,...S.legacyArtists];return {advanceLoss:all.reduce((n,a)=>n+(a.advanceLoss||0),0),cash:S.money,reserved:reservedPromo(),free:freeCash(),pending:S.pending,labelPending:S.labelPending,debt:all.reduce((n,a)=>n+(a.debt||0),0),next:120-S.t%120,active:S.tracks.filter(t=>campaignActive(t)).length+all.reduce((n,a)=>n+(a.releases||[]).filter(t=>t.promo?.end>S.t).length,0)+S.beatCredits.filter(t=>t.promo?.end>S.t).length};}
+function releaseQueue(){return [...S.jobs.filter(j=>j.type==='record').map(j=>({kind:'record',id:j.id,title:j.title,artist:j.aid==null?stageName():j.outside?artistBy(j.aid)?.name+' × '+stageName():stageName()+' × '+artistBy(j.aid)?.name,due:j.end,aid:j.aid,album:!!j.album,invited:!!j.invited,outside:!!j.outside,promoFormat:j.promoFormat||0})),...S.beatCredits.filter(c=>!c.launched&&c.releaseAt>S.t).map(c=>({kind:'credit',id:c.id,title:c.title,artist:c.artist,due:c.releaseAt,aid:c.aid}))].sort((a,b)=>a.due-b.due);}
 function temperament(a){const n=(Math.imul(a.id,31)>>>0)%4;return ['Ценит качество','Ориентирован на гонорар','Ценит сроки','Хочет творческую свободу'][n];}
 function chatImportant(a){const c=S.conversations[a.id];return !!(a.tourRequest||c?.contract||c?.invite||c?.follow||c?.waiting||a.request||a.issue||(!S.manager&&a.promoRequest)||S.beats.some(b=>offerState(b,a.id)?.status==='bargain')||S.beatCredits.some(x=>x.aid===a.id&&['open','refused','court'].includes(x.claim?.status)));}
 function dialogueReply(id,action){const a=artistBy(id),c=a&&conversation(id);if(!a||!c?.follow||c.waiting)return fail('Нет вопроса для ответа');if(!['together','honest','later'].includes(action))return fail('Выбери ответ');const f=c.follow;delete c.follow;let delta=action==='together'?3:action==='honest'?2:0;if(action==='together'&&temperament(a)==='Ценит качество')delta+=2;if(action==='honest'&&temperament(a)==='Ценит сроки')delta+=2;message(id,'you',action==='together'?'Давай продолжим работать в этом направлении.':action==='honest'?'Разберём результат и улучшим следующий релиз.':'Сейчас занят, вернёмся к этому позже.');c.waiting={due:S.t+replyDelay(a),delta,title:f.title,action,success:f.success};journal('Ответ '+a.name+' по «'+f.title+'»');saveGame();return ok('Ответ отправлен');}
 function dialogueTick(){for(const a of S.artists){const c=S.conversations[a.id];if(!c)continue;if(c.waiting&&c.waiting.due<=S.t){const w=c.waiting;delete c.waiting;const d=changeTrust(a,w.delta);message(a.id,'artist',(w.action==='later'?['Хорошо, не буду торопить.','Окей, бро, напиши позже.'][a.id%2]:w.action==='honest'?'Согласен. '+(temperament(a)==='Ценит сроки'?'Главное, не затягивать со следующим релизом.':'Учтём результат и подберём звук.'):'Отлично. '+(temperament(a)==='Ценит качество'?'Только давай держать качество.':'Продолжим работу.'))+trustMessage(d));if(w.success&&w.action==='together'&&!c.invite&&trust(a)>=35){const b=S.beats.find(b=>b.genre===a.genre&&b.quality>=55);c.invite=b?{ownId:b.id}:{beat:null};message(a.id,'artist',b?'Мне нравится «'+b.title+'». Запишем на нём фит?':'Давай запишем новый фит. Подберём бит.');}saveGame();}}}
 function followup(a,t,success){if(!a)return;const c=conversation(a.id);if(c.follow||c.waiting||(c.followAfter||0)>S.t)return;c.follow={title:t.title,success};c.followAfter=S.t+240;message(a.id,'artist',(success?'«'+t.title+'» хорошо заходит. Продолжим в этом духе?':'«'+t.title+'» пока слабее ожиданий. Как думаешь, что делать дальше?'));}
 function contractTick(){for(const a of S.artists){if(!a.signed||!a.contractEnd)continue;const left=a.contractEnd-S.t;if(left<=0){if(left===0&&a.singleInterval&&S.t>=a.nextSingle&&!releaseWait(a)&&!(a.breakUntil>S.t))npcRelease(a);manageArtist(a.id,'release');journal('Срок договора истёк · '+a.name);message(a.id,'artist','Срок договора закончился. Можем обсудить новый.');}else if(left<=60&&!a.endWarned){a.endWarned=true;message(a.id,'system','До окончания договора '+left+' сек. Новые начисления прекратятся.');if(S.manager)managerMessage('Скоро заканчивается контракт '+a.name+'.');}}}
-function setAutomation(budget,reserve){const m=S.manager;budget=Number(budget);reserve=Number(reserve);if(m?.level!==3||![budget,reserve].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=99999999))return fail('Проверь лимит и резерв');m.autoBudget=budget;m.reserve=reserve;m.autoQuarter??=S.quarter;m.autoSpent??=0;journal('Автопромо: лимит $'+budget+' за квартал · резерв $'+reserve);saveGame();return ok(budget?'Автопромо включено':'Автопромо выключено');}
-function managerAuto(m){if(m.level!==3||!m.autoBudget||!m.plan.length)return;if(m.autoQuarter!==S.quarter){m.autoQuarter=S.quarter;m.autoSpent=0;}const max=Math.floor(Math.min(m.autoBudget-m.autoSpent,freeCash()-m.reserve,m.plan.reduce((n,x)=>n+x.amount,0)));if(max<45)return;const before=S.money;if(fundManager(max,true).ok){const spent=Math.round((before-S.money)*100)/100;m.autoSpent+=spent;journal('Менеджер · автопромо по лимиту',0);saveGame();}}
-
 const ok=text=>({ok:true,text}),fail=text=>({ok:false,text});
 function beatDuration(){return Math.max(3,10-bonus('speed')-Math.min(3,Math.floor((S.personalMade||0)/18)));}
 function naturalQuality(){return Math.min(300,20+Math.floor((S.personalMade||0)*5.6));}
@@ -176,7 +175,7 @@ function producerAssignable(id){const e=employeeBy(id);return producerActive(e)?
 function producerOrder(id,title,aid=-1){const p=producerBy(id),e=employeeBy(id),jobs=producerJobs(id);if(!p||S.stage<1)return fail('Нужна домашняя студия');aid=Number(aid);if(aid!==-1&&!artistBy(aid)?.signed)return fail('Артист не на твоём лейбле');title=String(title||'').trim().slice(0,32);if(!title)return fail('Укажи название будущего трека');if(producerActive(e)){const job=producerAssignable(id);if(!job)return fail('Все биты по договору уже назначены');job.custom=true;job.trackTitle=title;job.targetAid=aid;job.auto=false;journal('Назначен бит по контракту «'+title+'» · '+p.name);saveGame(true);return ok('Бит по контракту · готов через '+Math.max(0,job.end-S.t)+' сек.');}
  if(jobs.length>=2)return fail('У продюсера уже два заказа');if(!availableBeatSpace())return fail('Нет места в каталоге');if(freeCash()<p.fee)return fail('Не хватает денег на заказ');const begin=Math.max(S.t,...jobs.map(j=>j.end)),duration=Math.max(14,Math.round(p.duration*.55)),end=begin+duration;S.money-=p.fee;S.jobs.push({id:uid(),type:'beat',producerId:p.id,creator:p.name,genre:p.genre,qualityBase:p.quality,auto:false,custom:true,trackTitle:title,targetAid:aid,begin,end,duration});journal('Заказ продакшна «'+title+'» · '+p.name,-p.fee);saveGame(true);return ok('Заказ принят · '+(end-S.t)+' сек.');}
 function producerTick(){if(S.t%240===0){const cycle=Math.floor(S.t/240);for(const k of Object.keys(S.producerPurchases))if(+k.split('-')[1]<cycle)delete S.producerPurchases[k];}for(const e of S.producerTeam.slice()){if(e.done>=e.count||e.end<=S.t){S.producerTeam=S.producerTeam.filter(x=>x!==e);journal('Контракт выполнен · '+producerBy(e.pid).name+' · '+e.done+'/'+e.count+' битов');note('Контракт завершён: '+producerBy(e.pid).name+' · '+e.done+' битов','good');saveGame(true);}}}
-function assignLabelBeat(id,aid,title){const b=beatBy(id),a=artistBy(aid);if(!b||!a?.signed)return fail('Бит или артист недоступны');const fee=distributionCost();if(freeCash()<fee)return fail('На выпуск нужно $55');const delay=Math.max(18,releaseWait(a),a.lastRelease==null?0:a.lastRelease+60-S.t);const releaseAt=S.t+delay,tid=uid(),name=String(title||b.trackTitle||'').trim().slice(0,32)||generateTitle(b.genre);S.money-=fee;closeOffers(b);S.beats=S.beats.filter(x=>x.id!==b.id);S.beatCredits.unshift({id:tid,title:name,aid:a.id,artist:a.name,genre:b.genre,created:S.t,releaseAt,reach:audience(a),factors:releaseFactors(tid,a,b,a.genre!==b.genre),experiment:a.genre!==b.genre,quality:b.quality,streams:0,pending:0,paid:0,share:0,fee:0,disputed:1,lost:0,labelOrder:true,producer:b.creator||stageName()});journal('Выпуск лейбла «'+name+'» · '+a.name,-fee);message(a.id,'you','Готовим «'+name+'» на бите '+(b.creator||stageName())+'.');message(a.id,'artist','Принял продакшн! Поставил релиз через '+delay+' игровых сек.');saveGame();return ok('Релиз добавлен в календарь');}
+function assignLabelBeat(id,aid,title){const b=beatBy(id),a=artistBy(aid);if(!b||!a?.signed)return fail('Бит или артист недоступны');const fee=distributionCost();if(freeCash()<fee)return fail('На выпуск нужно $55');const delay=Math.max(18,releaseWait(a),a.lastRelease==null?0:a.lastRelease+60-S.t);const releaseAt=S.t+delay,tid=uid(),name=String(title||b.trackTitle||'').trim().slice(0,32)||generateTitle(b.genre);S.money-=fee;closeOffers(b);S.beats=S.beats.filter(x=>x.id!==b.id);S.beatCredits.unshift({id:tid,title:name,aid:a.id,artist:a.name,genre:b.genre,created:S.t,releaseAt,reach:audience(a),factors:releaseFactors(tid,a,b,a.genre!==b.genre),experiment:a.genre!==b.genre,quality:b.quality,streams:0,pending:0,paid:0,share:0,fee:0,disputed:1,lost:0,labelOrder:true,producer:b.creator||stageName()});journal('Выпуск лейбла «'+name+'» · '+a.name,-fee);message(a.id,'you','Готовим «'+name+'» на бите '+(b.creator||stageName())+'.');message(a.id,'artist','Принял продакшн! Поставил релиз через '+delay+' игровых сек.');saveGame();return ok('Релиз выйдет автоматически');}
 
 function beginBeat(genre,auto=false,practice=0){genre=+genre;if(!genreUnlocked(genre))return fail('Этот жанр ещё не открыт');if(manualBeatJobs().length>=prodSlots())return fail('Все места заняты');if(!availableBeatSpace())return fail('Каталог заполнен. Продай или используй биты.');const time=beatDuration();S.jobs.push({id:uid(),type:'beat',genre,auto:false,practice:clamp(+practice||0,-5,9),end:S.t+time,duration:time});saveGame();return ok('Бит в работе');}
 function beatPrice(b){return Math.round(9+b.quality*.052+(b.genre===S.trend?5:0));}
@@ -257,8 +256,14 @@ function repEffect(a){return a.rep>=65?5:a.rep>=30?3:a.rep>=10?1:a.rep<0?-4:0;}
 function signed(n){return n>0?'+'+n:String(n);}
 function artistChance(a,b,kind){return artistTerms(a,b,kind).chance;}
 function distributionCost(){return 55;}
+function firstSoloCost(){return !S.tracks.length&&!S.jobs.some(j=>j.type==='record')?50:distributionCost();}
 // Invitations are initiated by the other artist. For an outside act their team funds the release.
-function recordingTerms(a,b,invited=false){const tr=a&&!invited?artistTerms(a,b,'feature'):{chance:1,fee:0,reason:''};const outside=!!(invited&&a&&!a.signed);return {...tr,outside,distribution:outside?0:distributionCost(),total:(outside?0:distributionCost())+tr.fee,share:a?(a.signed?.87:.65):1};}
+function recordingTerms(a,b,invited=false){
+ const tr=a&&!invited?artistTerms(a,b,'feature'):{chance:1,fee:0,reason:''};
+ const outside=!!(invited&&a&&!a.signed),distribution=outside?0:a?distributionCost():firstSoloCost();
+ const campaign=invited?.promoFormat?FORMATS[invited.promoFormat]:null,promo=campaign?.cost||0;
+ return {...tr,outside,distribution,firstDiscount:!a&&distribution<distributionCost(),promo,promoName:campaign?.name||'',total:distribution+tr.fee+promo,share:a?(a.signed?.87:.65):1};
+}
 function recordDelay(a,invited=false){const base=Math.max(8,19-bonus('recordSpeed')-(S.staff.engineer?3:0));const guestWait=invited?releaseWait(a):0;const playerWait=Math.max(0,(S.lastRelease??-60)+60-S.t,...S.jobs.filter(j=>j.type==='record').map(j=>j.end+60-S.t));const queued=invited&&(guestWait>0||playerWait>0||S.jobs.some(j=>j.type==='record'));return Math.max(base,guestWait,playerWait,queued?60:0);}
 
 function offerState(b,aid){return b?.offers?.find(o=>o.aid===+aid);}
@@ -274,7 +279,10 @@ function sendOffers(id,aids){
 }
 function pitchBeat(id,aid){return sendOffers(id,[aid]);}
 function recordPitch(a,b){message(a.id,'you','Отправлен бит «'+b.title+'» · '+GENRES[b.genre]+' · качество '+b.quality);}
-function closeOffers(b,winner){for(const c of Object.values(S.conversations))if(c.invite?.ownId===b.id)c.invite={beat:null};for(const o of b.offers||[])if(o.aid!==winner&&['pending','bargain'].includes(o.status))o.status='closed';}
+function closeOffers(b,winner){for(const [id,c] of Object.entries(S.conversations))if(c.invite?.ownId===b.id){
+ if(c.invite.discovered){if(+id!==winner){message(+id,'system','Бит «'+b.title+'» больше недоступен. Приглашение на этот бит закрыто.');c.inviteAfter=S.t+360;}c.invite=null;}
+ else c.invite={...c.invite,ownId:null};
+}for(const o of b.offers||[])if(o.aid!==winner&&['pending','bargain'].includes(o.status))o.status='closed';}
 function bargainFor(aid,id,ask){
  const a=artistBy(aid),b=beatBy(id),o=offerState(b,aid);if(!a||!o||o.status!=='bargain')return fail('Предложение уже не действует');if(releaseWait(a))return fail('Артист занят · ещё '+releaseWait(a)+' сек.');
  if(ask==='skip'){o.status='declined';message(a.id,'you','Пока не продаю этот бит.');saveGame();return ok('Сделка отменена');}
@@ -314,7 +322,53 @@ function processOffers(){
     }
   }
 }
+// Cold invitations start with an actual release; friendship and album invitations still exist separately.
+function discoveryBeat(a){return {id:uid(),genre:a.genre,title:generateTitle(a.genre),quality:clamp(470+Math.round(a.talent*3)+int(-75,75),400,925),creator:a.name};}
+function offerDiscoveredFit(a,t){
+ const c=conversation(a.id);if(c.invite)return false;
+ const own=S.beats.filter(b=>!b.listed&&b.genre===a.genre&&!(b.targetAid>0)),roll=Math.random();
+ const mode=roll<.28&&own.length?'specific':roll<.52?'provided':'any';
+ const b=mode==='specific'?pick(own):mode==='provided'?discoveryBeat(a):null;
+ const promoFormat=Math.random()<.30?(Math.random()<.76?1:2):0;
+ const inv=c.invite={discovered:true,source:t.id,releaseTitle:t.title,mode,beat:mode==='provided'?b:null,ownId:mode==='specific'?b.id:null,promoFormat,expires:S.t+int(240,360)};
+ t.fitInterest=(t.fitInterest||0)+1;c.lastDiscoveryTrack=t.id;
+ const openings=[
+  'Послушал «'+t.title+'». Твоя подача зацепила — давай запишем фит?',
+  'Слушай, «'+t.title+'» у меня на репите. Хочу сделать с тобой трек.',
+  'Наткнулся на «'+t.title+'» и сразу придумал свой куплет. Поработаем вместе?',
+  'Мне скинули «'+t.title+'». У тебя свой почерк — хочется попробовать совместку.',
+  'Я ищу новый голос для совместки, и «'+t.title+'» звучит как раз в тему.',
+  'Услышал «'+t.title+'» и понял, что наши голоса сработают вместе. Запишемся?',
+  'Давно хотел попробовать другой звук. После «'+t.title+'» решил написать тебе.'
+ ];
+ if(t.streams>=1000)openings.push('Вижу, «'+t.title+'» пошёл по слушателям. Давай попробуем совместный релиз?');
+ if(t.genre===a.genre)openings.push('В «'+t.title+'» ты классно попал в наш звук. Хочу обменяться куплетами.');
+ const details=mode==='specific'?['Только на твоём бите «'+b.title+'» — на него уже есть идея.','Я слышу этот фит именно на «'+b.title+'». Другой бит не хочу.']:mode==='provided'?['С меня бит «'+b.title+'». Послушай, что думаешь.','Бит уже готов: «'+b.title+'». Если подходит, пишемся.']:['На какой бит — вообще не важно. Выбирай любой свой.','По биту решай сам. Мне интересно записаться именно с тобой.','Скинь любой свой бит, на котором тебе комфортно. Я подстроюсь.'];
+ const condition=promoFormat?['Есть условие: выпускаем только с промо — «'+FORMATS[promoFormat].name+'» за $'+FORMATS[promoFormat].cost+'.','Без промо не выпускаю. Давай запланируем «'+FORMATS[promoFormat].name+'» за $'+FORMATS[promoFormat].cost+' на день релиза.']:[];
+ message(a.id,'artist',pick(openings)+' '+pick(details)+(condition.length?' '+pick(condition):''));
+ note(a.name+' предлагает фит после «'+t.title+'»','good','advance-request');saveGame();return !!inv;
+}
+function discoveryTick(){
+ if(!S.tracks.length||S.t<(S.nextDiscovery||0))return false;
+ const sources=S.tracks.filter(t=>S.t-t.created>=40&&S.t-t.created<=1800&&(t.fitInterest||0)<2).slice(0,8);
+ if(!sources.length)return false;
+ if(Object.values(S.conversations).filter(c=>c.invite?.discovered).length>=2)return false;
+ const t=sources.sort((x,y)=>(Number(y.fitInterest===1)*-110+y.created+Math.min(90,Math.log1p(y.streams||0)*9))-(Number(x.fitInterest===1)*-110+x.created+Math.min(90,Math.log1p(x.streams||0)*9)))[0];
+ const listeners=labelListeners(),limit=Math.max(14000,listeners*31+(t.streams||0)*8+Math.max(0,S.rep)*1500);
+ const pool=S.artists.filter(a=>{
+   const c=S.conversations[a.id];
+   return a.id!==t.aid&&!(t.album||[]).some(x=>x.guestId===a.id)&&!(a.breakUntil>S.t)&&!a.albumQueued&&!c?.invite&&c?.lastDiscoveryTrack!==t.id&&S.t>=(c?.discoveredAfter||0)&&trust(a)>-20&&!S.jobs.some(j=>j.type==='record'&&j.aid===a.id)&&(a.starter||a.signed||audience(a)<=limit)&& (a.genre===t.genre||traits(a).experimental>.46);
+ });
+ if(!pool.length){S.nextDiscovery=S.t+30;return false;}
+ const weights=pool.map(a=>(a.genre===t.genre?3.5:1)*(a.signed?1.26:1)*(1+Math.max(0,trust(a))/100));
+ let r=Math.random()*weights.reduce((x,y)=>x+y,0),i=0;while(i<pool.length-1&&(r-=weights[i])>=0)i++;
+ S.nextDiscovery=S.t+int(180,300);S.nextArtistOffer=Math.max(S.nextArtistOffer||0,S.t+65);
+ const c=conversation(pool[i].id);c.discoveredAfter=S.t+int(600,930);
+ return offerDiscoveredFit(pool[i],t);
+}
 function tickInvites(){
+  for(const [id,c] of Object.entries(S.conversations))if(c.invite?.discovered&&c.invite.expires<=S.t){c.invite=null;message(+id,'system','Срок предложения фита истёк.');saveGame();}
+  if(discoveryTick())return;
   for(const a of S.artists){
     if(trust(a)<FRIEND)continue;
     const c=conversation(a.id);if(S.t<(c.inviteAfter||0)||c.invite||S.t<(S.nextArtistOffer||0))continue;
@@ -331,7 +385,7 @@ function tickInvites(){
 }
 function respondInvite(aid,action,beatId,title){
   const a=artistBy(aid),c=S.conversations[aid],inv=c?.invite;
-  if(!a||!inv)return fail('Приглашение уже закрыто');
+  if(!a||!inv||inv.expires!=null&&inv.expires<=S.t)return fail('Приглашение уже закрыто');
   if(action==='review'){
     if(!inv.beat||inv.reviewed)return fail('Ты уже оценил этот бит');
     inv.reviewed=true;message(aid,'you','Посмотрел характеристики бита. Мне подходит!');
@@ -339,7 +393,9 @@ function respondInvite(aid,action,beatId,title){
     saveGame();return ok('Ответ отправлен');
   }
   if(action==='decline'){message(aid,'you','Спасибо, пока пропущу.');c.invite=null;c.inviteAfter=S.t+int(150,240);saveGame();return ok('Приглашение закрыто');}
+  if(inv.discovered&&inv.mode==='specific'&&+beatId!==+inv.ownId)return fail('Артист согласен только на выбранный им бит');
   const b=inv.beat||beatBy(inv.ownId)||beatBy(beatId);if(!b)return fail('Сначала выбери свой готовый бит');
+  if(inv.discovered&&!inv.beat&&(b.listed||b.targetAid>0))return fail('Этот бит на бирже или уже отложен для другого релиза');
   const result=startTrack(b.id,a.id,title,inv);
   if(result.ok){if(inv.albumDraft){const j=S.jobs.at(-1);j.albumDraft=inv.albumDraft;a.albumQueued=true;}c.invite=null;c.inviteAfter=S.t+int(150,240);saveGame();}
   return result;
@@ -361,14 +417,14 @@ function tickBeatCredits(){
       else message(a.id,'artist','У «'+c.title+'» уже 50 000 стримов. Спасибо за бит!');saveGame();}
   }
 }
-function startTrack(id,aid,title,invite=null){const b=invite?.beat||beatBy(id),a=aid===null?null:artistBy(aid);if(!b)return fail('Бит уже использован');if(aid!==null&&!a)return fail('Артист недоступен');if(!invite&&S.jobs.filter(j=>j.type==='record'&&!j.invited).length>=recordSlots())return fail('Студия занята');if(S.tracks.length+S.jobs.filter(j=>j.type==='record').length>=100)return fail('Каталог заполнен');if(!invite&&a&&releaseWait(a))return fail('Артист занят · ещё '+releaseWait(a)+' сек.');if(!invite&&a&&a.nextFit>S.t)return fail('Следующий запрос через '+(a.nextFit-S.t)+' сек.');if(!invite&&a&&b.fitAttempts?.includes(a.id))return fail('Этот артист уже отказался от фита на этот бит');const tr=recordingTerms(a,b,!!invite),fee=tr.total,time=recordDelay(a,!!invite);if(freeCash()<fee)return fail('Не хватает денег на выпуск'+(tr.fee?' и гостевой куплет':''));if(a&&!invite)a.nextFit=S.t+95;if(a&&!invite&&(!tr.chance||Math.random()>=tr.chance)){(b.fitAttempts ||= []).push(a.id);message(a.id,'you','Предложен фит на бите «'+b.title+'».');message(a.id,'artist',voice(a,!tr.match?'genre':'later',b.title));saveGame();return fail(a.name+': отказ от фита. Деньги не списаны.');}S.money-=fee;journal((invite?"Принят фит «":"Запись «")+(title||b.title)+"»"+(tr.outside?" · выпуск оплачивает "+a.name:""),-fee);closeOffers(b);S.beats=S.beats.filter(x=>x.id!==b.id);if(a){const delta=changeTrust(a,invite?9:8);repAdjust(repEffect(a));a.collabs++;message(a.id,'you',invite?'Приглашение на фит принято.':'Предложен фит на бите «'+b.title+'».');message(a.id,'artist',invite?((time>=60?'Договорились! Поставим фит в график. Выпустим через пару игровых недель (примерно '+time+' сек. игры).':'Отлично, записываемся! Релиз примерно через '+time+' сек. игры.')+(tr.outside?' Выпуск и дистрибуцию оплачивает моя команда.':' Выпуск за нашим лейблом.'))+trustMessage(delta):voice(a,a.genre!==b.genre?'experiment':'invite',b.title)+trustMessage(delta));}S.jobs.push({id:uid(),type:'record',beat:{id:b.id,title:b.title,genre:b.genre,quality:b.quality,creator:b.creator||''},experiment:!!a&&a.genre!==b.genre,aid:a?a.id:null,performer:stageName(),imprint:tr.outside?'':S.label,invited:!!invite,outside:tr.outside,releaseShare:invite?tr.share:null,title:(title||'').trim().slice(0,32)||generateTitle(b.genre),end:S.t+time,duration:time});saveGame();return ok(invite?'Фит согласован · выход через '+time+' сек.': 'Запись и дистрибуция начались');}
+function startTrack(id,aid,title,invite=null){const b=invite?.beat||beatBy(id),a=aid===null?null:artistBy(aid);if(!b)return fail('Бит уже использован');if(aid!==null&&!a)return fail('Артист недоступен');if(!invite&&S.jobs.filter(j=>j.type==='record'&&!j.invited).length>=recordSlots())return fail('Студия занята');if(S.tracks.length+S.jobs.filter(j=>j.type==='record').length>=100)return fail('Каталог заполнен');if(!invite&&a&&releaseWait(a))return fail('Артист занят · ещё '+releaseWait(a)+' сек.');if(!invite&&a&&a.nextFit>S.t)return fail('Следующий запрос через '+(a.nextFit-S.t)+' сек.');if(!invite&&a&&b.fitAttempts?.includes(a.id))return fail('Этот артист уже отказался от фита на этот бит');const tr=recordingTerms(a,b,invite),fee=tr.total,time=recordDelay(a,!!invite);if(freeCash()<fee)return fail(tr.promo?'Не хватает денег на обязательное промо и выпуск':'Не хватает денег на выпуск'+(tr.fee?' и гостевой куплет':''));if(a&&!invite)a.nextFit=S.t+95;if(a&&!invite&&(!tr.chance||Math.random()>=tr.chance)){(b.fitAttempts ||= []).push(a.id);message(a.id,'you','Предложен фит на бите «'+b.title+'».');message(a.id,'artist',voice(a,!tr.match?'genre':'later',b.title));saveGame();return fail(a.name+': отказ от фита. Деньги не списаны.');}S.money-=fee;journal((invite?"Принят фит «":"Запись «")+(title||b.title)+"»"+(tr.outside?" · выпуск оплачивает "+a.name:""),-(fee-tr.promo));if(tr.promo)journal('Предоплата промо фита · «'+(title||b.title)+'»',-tr.promo);closeOffers(b,invite?a?.id:undefined);S.beats=S.beats.filter(x=>x.id!==b.id);if(a){const delta=changeTrust(a,invite?9:8);repAdjust(repEffect(a));a.collabs++;message(a.id,'you',invite?'Приглашение на фит принято.':'Предложен фит на бите «'+b.title+'».');message(a.id,'artist',invite?((time>=60?'Договорились! Поставим фит в график. Выпустим через пару игровых недель (примерно '+time+' сек. игры).':'Отлично, записываемся! Релиз примерно через '+time+' сек. игры.')+(tr.outside?' Выпуск и дистрибуцию оплачивает моя команда.':' Выпуск за нашим лейблом.'))+trustMessage(delta):voice(a,a.genre!==b.genre?'experiment':'invite',b.title)+trustMessage(delta));}S.jobs.push({id:uid(),type:'record',beat:{id:b.id,title:b.title,genre:b.genre,quality:b.quality,creator:b.creator||''},experiment:!!a&&a.genre!==b.genre,aid:a?a.id:null,performer:stageName(),imprint:tr.outside?'':S.label,invited:!!invite,outside:tr.outside,promoFormat:tr.promo?invite.promoFormat:0,releaseShare:invite?tr.share:null,title:(title||'').trim().slice(0,32)||generateTitle(b.genre),end:S.t+time,duration:time});saveGame();return ok(invite?'Фит согласован · выход через '+time+' сек.': 'Запись и дистрибуция начались');}
 function validArtistTerm(term){return term===0||Number.isInteger(term)&&term>=180&&term<=1800&&term%60===0;}
 function validArtistInterval(n){return Number.isInteger(n)&&n>=90&&n<=360&&n%30===0;}
 function contractPrice(a,rate=10,term=0,interval=180){const base=(a.starter?110:450)+Math.max(0,a.rep)*16+Math.pow(audience(a)/1000,.65)*34;return Math.round(base*(term?clamp(.65+(term-180)/2400,.65,1.15):1)*(1+Math.max(0,rate-10)*.042)*(1+Math.max(0,180-interval)/360)*(1-clamp(trust(a)/300,0,.25))/10)*10;}
 function contractChance(a,amount,rate,term=0,interval=180){const ratio=amount/contractPrice(a,rate,term,interval);if(ratio<.65)return 0;return clamp(.48+(ratio-1)*.52+trust(a)*.0015+S.labelRep*.001+(traits(a).experimental-.5)*.15-(rate-10)*.011,.01,.88);}
 function contractBlock(a){if(!a||a.signed)return 'Уже в лейбле';if(S.stage<1)return 'Нужна домашняя студия';if(S.manager?.offer?.aid===a.id)return 'Предложение ждёт решения в чате менеджера';if(a.rivalEnd>S.t)return 'Контракт с '+COMPANIES[a.rivalId]+' · ещё '+clockCareer(a.rivalEnd-S.t);if(a.nextContract>S.t)return 'Новое предложение через '+(a.nextContract-S.t)+' сек.';return '';}
 function signArtist(a,name,amount,rate,term=0,interval=180){
- S.money-=amount;a.rivalEnd=0;a.labelAlbum=false;a.nextAlbum=S.t+(term?Math.min(180,Math.max(110,term-70)):180);a.contractTerm=term;a.contractEnd=term?S.t+term:0;a.singleInterval=interval;a.nextSingle=S.t+interval;a.endWarned=false;journal("Подписан "+a.name+" · "+rate+"% · "+(term?term+" сек.":"без срока"),-amount);S.label=name;labelAdjust(repEffect(a));a.signed=true;a.signedAt=S.t;a.fines=0;a.rate=rate;a.promoAfter=S.t+120;a.advanceAfter=S.t+int(240,480);a.request=0;conversation(a.id).contract=null;
+ S.money-=amount;a.rivalEnd=0;a.labelAlbum=false;a.nextAlbum=S.t+(term?Math.min(180,Math.max(110,term-70)):180);a.contractTerm=term;a.contractEnd=term?S.t+term:0;a.singleInterval=interval;a.nextSingle=S.t+interval;a.endWarned=false;journal("Подписан "+a.name+" · "+rate+"% · "+(term?term+" сек.":"без срока"),-amount);S.label=name;labelAdjust(repEffect(a));a.signed=true;a.signedAt=S.t;a.fines=0;a.rate=rate;a.promoAfter=S.t+120;a.advanceAfter=S.t+int(240,480);a.request=0;delete a.advanceOffer;delete a.advanceFlightAt;conversation(a.id).contract=null;
  message(a.id,'artist','По рукам! «'+name+'» · аванс $'+amount+' · лейблу '+rate+'% · '+(term?term+' сек.':'бессрочно')+' · сингл каждые '+interval+' сек.'+trustMessage(changeTrust(a,8)));saveGame();return ok('Контракт подписан');
 }
 function contractTalk(aid,label,amount,rate=10,term=0,interval=180){
@@ -409,11 +465,12 @@ function expand(){const n=STAGES[S.stage+1];if(!n)return fail('Максимал�
 function hire(kind){const price=420;if(kind!=='engineer')return fail('Нанимай битмейкеров по контракту');if(S.staff[kind])return fail('Уже в команде');if(S.stage<1)return fail('Нужна домашняя студия');if(freeCash()<price)return fail('Недостаточно денег');S.money-=price;journal("Найм сотрудника",-price);S.staff[kind]=true;saveGame();return ok('Сотрудник принят');}
 function promoCost(t,f){return t.album&&f.cost?Math.max(30,f.cost*3):f.cost;}
 function clipAvailability(t,format){const f=FORMATS[format];if(!t||!f)return {ok:false,text:'Выбери релиз',wait:0};const left=Math.max(0,(format===0?(S.freeReady||0):(t.clipReady||0))-S.t);if(left)return {ok:false,text:'Доступно через '+left+' сек.',wait:left};if(freeCash()<promoCost(t,f))return {ok:false,text:'Не хватает '+Math.ceil(promoCost(t,f)-freeCash())+' $',wait:0};const active=S.clips.filter(c=>c.tid===t.id&&!c.user&&S.t-c.created<190);if(active.length>=4){const wait=Math.min(...active.map(c=>190-(S.t-c.created)));return {ok:false,text:'Видео уже продвигаются · '+wait+' сек.',wait};}return {ok:true,text:format===0?'Готово к публикации':'Можно опубликовать',wait:0};}
-function postClip(tid,format,song){const t=trackBy(tid),f=FORMATS[+format];if(!t||!f)return fail('Выбери релиз');const state=clipAvailability(t,+format);if(!state.ok)return fail(state.text);S.money-=promoCost(t,f);t.promoSpent=(t.promoSpent||0)+promoCost(t,f);if(promoCost(t,f))journal("TikTok · «"+t.title+"»",-promoCost(t,f));if(+format===0)S.freeReady=S.t+f.cooldown;else t.clipReady=S.t+f.cooldown;const a=t.aid===null?null:artistBy(t.aid);const score=clamp(.015+t.quality*.0007+(t.genre===S.trend?.035:0)+f.viral+(a?a.charm*.00045:0),.02,.29);const c={id:uid(),tid:t.id,song:song!==''&&song!=null&&t.album?.[+song]?+song:null,format:+format,user:false,name:'@'+(stageName().toLowerCase().replace(/[^a-zа-яё0-9_]+/gi,'').slice(0,20)||'артист'),kind:f.name,created:S.t,views:0,likes:0,rate:f.base*(5+t.quality*.15+Math.sqrt(S.followers)*.17),viral:Math.random()<score,announced:false,boost:int(25,60)};S.clips.unshift(c);t.posts++;saveGame();return ok('Видео опубликовано. Продвижение началось.');}
+function postClip(tid,format,song){const t=trackBy(tid),f=FORMATS[+format];if(!t||!f)return fail('Выбери релиз');const state=clipAvailability(t,+format);if(!state.ok)return fail(state.text);S.money-=promoCost(t,f);if(promoCost(t,f))journal("TikTok · «"+t.title+"»",-promoCost(t,f));if(+format===0)S.freeReady=S.t+f.cooldown;else t.clipReady=S.t+f.cooldown;launchClip(t,+format,song);saveGame();return ok('Видео опубликовано. Продвижение началось.');}
+function launchClip(t,format,song){const f=FORMATS[format];t.promoSpent=(t.promoSpent||0)+promoCost(t,f);const a=t.aid===null?null:artistBy(t.aid);const score=clamp(.015+t.quality*.0007+(t.genre===S.trend?.035:0)+f.viral+(a?a.charm*.00045:0),.02,.29);const c={id:uid(),tid:t.id,song:song!==''&&song!=null&&t.album?.[+song]?+song:null,format:+format,user:false,name:'@'+(stageName().toLowerCase().replace(/[^a-zа-яё0-9_]+/gi,'').slice(0,20)||'артист'),kind:f.name,created:S.t,views:0,likes:0,rate:f.base*(5+t.quality*.15+Math.sqrt(S.followers)*.17),viral:Math.random()<score,announced:false,boost:int(25,60)};S.clips.unshift(c);t.posts++;return c;}
 function addUserClip(t){const c={id:uid(),tid:t.id,format:int(0,2),user:true,name:pick(CREATORS),kind:pick(USER_FORMATS),created:S.t,views:0,likes:0,rate:random(6,23)*(1+t.quality/150),viral:Math.random()<.07,announced:false,boost:int(20,65)};S.clips.unshift(c);t.ugc++;S.ugc++;if(t.ugc===1)note('Первый фанатский ролик под «'+t.title+'»!','good');}
 function releaseJob(j){if(j.type==='beat'){const q=j.producerId!=null?clamp(Math.round((j.qualityBase||600)+random(-35,35)+(j.custom?15:0)),1,1000):personalQuality(j.practice||0);if(j.producerId==null)S.personalMade++;const b={id:uid(),genre:j.genre,quality:q,created:S.t,title:j.custom?j.trackTitle:generateTitle(j.genre),creator:j.creator||'',producerId:j.producerId,trackTitle:j.custom?j.trackTitle:'',targetAid:j.custom?j.targetAid:null,listed:!!j.auto,marketCheck:S.t+8};if(j.producerId!=null){const e=employeeBy(j.producerId);if(e&&j.contractId===e.id)e.done=Math.min(e.count,e.done+1);if(j.custom)journal('Продакшн готов · «'+b.title+'» · '+b.creator);}S.beats.unshift(b);const opens=GENRE_BEATS.indexOf(S.made+1);const known=genreUnlocked(opens);S.made++;if(opens>=0&&!known)note('Новый жанр открыт: '+GENRES[opens],'good');else if(!j.auto)note('Бит готов · '+GENRES[b.genre]+' · качество '+q,'good');}
 else{const b=j.beat,a=j.aid===null?null:artistBy(j.aid),id=uid();const qual=clamp(Math.round(b.quality*.068+(a?a.talent:46)*.32+bonus('rec')+(a&&a.genre===b.genre?5:0)),10,100);const t={id,title:j.title,aid:j.aid,popularity:releaseAudience(a),factors:releaseFactors(id,a,b,j.experiment),experiment:!!j.experiment,producer:b.creator||'',artist:a?(j.outside?a.name+' × '+(j.performer||stageName()):(j.performer||stageName())+' × '+a.name):j.performer||stageName(),imprint:j.imprint||'',outside:!!j.outside,genre:b.genre,beatQuality:b.quality,quality:qual,created:S.t,streams:0,views:0,ugc:0,posts:0,pending:0,paid:0,clipReady:0,window:[],milestone:0,best:21,last:0,rate:0,share:j.releaseShare??(a?(a.signed?.87:.65):1)};if(j.album){t.album=j.album;S.loyalty=clamp(S.loyalty+Math.round(4+qual/15),0,100);}
-S.lastRelease=S.t;if(a)a.lastRelease=S.t;if(t.album)for(const x of t.album){const guest=artistBy(x.guestId);if(guest){guest.lastRelease=S.t;changeTrust(guest,3);}}S.tracks.unshift(t);if(j.albumDraft&&a){delete a.albumQueued;npcAlbum(a,j.albumDraft,t);}if(j.invited&&a){message(a.id,'artist','Наш фит «'+t.title+'» вышел! Теперь посмотрим, как его примут слушатели.');journal('Вышел согласованный фит «'+t.title+'»');}note('«'+t.title+'» вышел! Теперь продвигай звук.','good');}}
+S.lastRelease=S.t;if(a)a.lastRelease=S.t;if(t.album)for(const x of t.album){const guest=artistBy(x.guestId);if(guest){guest.lastRelease=S.t;changeTrust(guest,3);}}S.tracks.unshift(t);if(j.promoFormat&&FORMATS[j.promoFormat]?.cost){launchClip(t,j.promoFormat);t.clipReady=S.t+FORMATS[j.promoFormat].cooldown;t.fitPromo=j.promoFormat;journal('Промо запущено при релизе · «'+t.title+'»');}if(j.albumDraft&&a){delete a.albumQueued;npcAlbum(a,j.albumDraft,t);}if(j.invited&&a){message(a.id,'artist','Наш фит «'+t.title+'» вышел! '+(t.fitPromo?'Промо уже запущено, как и договорились.':'Теперь посмотрим, как его примут слушатели.'));journal('Вышел согласованный фит «'+t.title+'»');}note('«'+t.title+'» вышел! '+(t.fitPromo?'Промо запущено.':'Теперь продвигай звук.'),'good');}}
 const duoIds=[1006,1059];
 const duoHits=[{title:'Сигнал' ,artist:'VILLIAN, madk1d',genre:0,rank:21,listeners:179000},{title:'Без связи',artist:'madk1d, VILLIAN',genre:0,rank:22,listeners:158000}];
 function marketScore(m){return Math.round(m.listeners*.012*(1+.07*Math.min(1,S.t/120)*Math.sin(S.t/90+m.rank*1.7)));}
@@ -433,13 +490,13 @@ function payRoyalties(){
   const paid=Math.round(Math.max(0,S.pending-withheld)*100)/100;
   S.money+=paid;if(paid)journal("Выплата роялти",paid,"income");S.paid+=paid;S.lastPay=paid;S.quarter++;
   for(const t of [...S.tracks,...S.beatCredits]){t.paid+=t.pending;t.pending=0;}
-  let recovered=0;for(const a of S.artists){if(!a.recovery)continue;const cents=Math.min(Math.round(a.debt*100),Math.floor(a.recovery*100+1e-7));a.recovery=Math.max(0,a.recovery-cents/100);if(!cents)continue;a.debt=Math.max(0,Math.round(a.debt*100-cents)/100);a.repaid=(Math.round((a.repaid||0)*100)+cents)/100;recovered+=cents;message(a.id,'system','Возврат аванса: $'+(cents/100).toFixed(2)+' · Остаток $'+a.debt.toFixed(2));if(!a.debt)a.advanceAfter=S.t+int(420,720);}
+  const recovered=S.artists.reduce((cents,a)=>cents+collectAdvance(a),0);
   S.money+=recovered/100;if(recovered)journal("Возврат авансов",recovered/100,"income");if(recovered)note('Возврат авансов · +$'+(recovered/100).toFixed(2),'good');
   const labelIncome=Math.round(S.labelPending*100)/100;S.labelPaid+=labelIncome;S.labelPending=0;S.pending=0;S.history.unshift({quarter:S.quarter,amount:paid,t:S.t,withheld,labelIncome,recovered:recovered/100});S.history=S.history.slice(0,20);
   if(paid>0&&!withheld&&!recovered)note('Роялти зачислены · +$'+paid.toFixed(2),'good');
   saveGame();
 }
-function tick(){S.t++;contractTick();plannedPromoTick();if(S.t%5===0)dialogueTick();
+function tick(){S.t++;advanceTick();contractTick();if(S.t%5===0)dialogueTick();
 for(const j of S.jobs)if(j.type==='record'){const a=artistBy(j.aid);j.end=Math.max(j.end,(a?.lastRelease??-60)+60,(S.lastRelease??-60)+60,...(j.album||[]).filter(x=>x.guestId).map(x=>(artistBy(x.guestId)?.lastRelease??-60)+60));}
 const done=S.jobs.filter(j=>j.end<=S.t);S.jobs=S.jobs.filter(j=>j.end>S.t);for(const j of done){if(j.type==='record'&&S.lastRelease===S.t){j.end=S.t+60;S.jobs.push(j);continue;}releaseJob(j);}
 processOffers();tickBeatCredits();courtTick();careerAlbumsTick();industryTick();rivalTick();tourTick();if(S.t%5===0)tickInvites();
@@ -471,7 +528,7 @@ function claimQuest(id){const q=QUESTS.find(x=>x.id===id);if(!q||S.questRewards[
 const CAMPAIGNS=[['Таргетированная реклама',650,100,21],['Баннеры по городу',1800,150,43],['Промо на музыкальных площадках',4800,180,92],['Большой перформанс',12000,240,210]];
 function campaignCost(t,plan){return plan[1]*(t.album?2:1);}
 function campaignActive(t){return !!t.campaign&&S.t<t.campaign.end;}
-function startCampaign(id,kind){if(!campaignsUnlocked())return fail('Кампании откроются после 1 000 стримов');const t=trackBy(id),plan=CAMPAIGNS[+kind];if(!t||!plan)return fail('Выбери трек и кампанию');if(S.promoPlans.some(p=>p.kind==='own'&&p.tid===t.id))return fail('У трека уже есть запланированная кампания. Измени её в календаре.');if(campaignActive(t))return fail('Кампания ещё идёт');if(t.streams<10)return fail('Нужны первые 10 стримов');if(freeCash()<campaignCost(t,plan))return fail('Недостаточно денег');
+function startCampaign(id,kind){if(!campaignsUnlocked())return fail('Кампании откроются после 1 000 стримов');const t=trackBy(id),plan=CAMPAIGNS[+kind];if(!t||!plan)return fail('Выбери трек и кампанию');if(campaignActive(t))return fail('Кампания ещё идёт');if(t.streams<10)return fail('Нужны первые 10 стримов');if(freeCash()<campaignCost(t,plan))return fail('Недостаточно денег');
  const rate=t.window.slice(-30).reduce((a,b)=>a+b,0)/30,heat=clamp(rate/15,0,2.5),hit=Math.random()<.025+.055*heat+.025*kind;
  S.money-=campaignCost(t,plan);t.promoSpent=(t.promoSpent||0)+campaignCost(t,plan);journal(plan[0]+" · «"+t.title+"»",-campaignCost(t,plan));t.campaign={kind:+kind,start:S.t,end:S.t+plan[2],heat,hit};t.campaigns=(t.campaigns||0)+1;note(plan[0]+' · «'+t.title+'»','good');saveGame();return ok('Реклама запущена');}
 function campaignRate(t){if(!campaignActive(t))return 0;const c=t.campaign,age=S.t-c.start,plan=CAMPAIGNS[c.kind];if(c.hit&&age>=8&&!c.announced){c.announced=true;note('Мегахит! «'+t.title+'» подхватили слушатели','hot');}return plan[3]*(1+c.heat)*Math.min(1,age/8)*(c.announced?7:1);}
@@ -482,17 +539,112 @@ function discography(a){const actual=S.tracks.filter(t=>!a||t.aid===a.id).map(t=
  const partner=S.artists[(a.id-1000+1+(seed>>>16)%9)%S.artists.length];out.push({id:-a.id*100-i,title,genre:a.genre,streams:Math.round(audience(a)*(.12+((seed>>>12)%650)/100)),guest:seed%3===0?partner.name:'',fiction:true});}return out;}
 function labelAdjust(delta){S.labelRep=clamp(S.labelRep+delta,-100,100);}
 function addLabelRoyalty(a,streams,producerShare=0){const rate=(a?.rate??10)/100,cash=streams*ROYALTY_RATE*rate;S.labelPending+=cash;S.pending+=cash;if(a){a.labelEarned=(a.labelEarned||0)+cash;if(a.debt>0)a.recovery=Math.min(a.debt,(a.recovery||0)+streams*ROYALTY_RATE*(1-rate-producerShare));}}
-function requestAdvance(a){if(!a.signed||a.debt||a.request)return;const amount=10*clamp(Math.round(Math.sqrt(audience(a))/6),3,100);a.request=amount;message(a.id,'artist',['Можешь выдать аванс на запись?','Бро, нужны деньги на студию.','Можно взять аванс на съёмку клипа?','Нужен аванс на следующий трек.','Нужен бюджет на запись.','Давай запишем новый материал! Нужен аванс.'][traits(a).tone]+' $'+amount+' верну из своих роялти.');note(a.name+' просит аванс · $'+amount,'good');saveGame();}
-function answerAdvance(id,yes){const a=artistBy(id);if(!a?.signed||!a.request)return fail('Запрос закрыт');const amount=a.request;if(yes&&freeCash()<amount)return fail('Не хватает денег');a.request=0;a.advanceAfter=S.t+int(420,720);if(yes){a.debt=amount;a.recovery=0;S.money-=amount;journal("Аванс · "+a.name,-amount);changeTrust(a,4);message(id,'you','Выдаю $'+amount+' под будущие роялти.');message(id,'artist','Спасибо! Верну из своей доли.');}else{message(id,'you','Сейчас не могу выдать аванс.');changeTrust(a,-3);}saveGame();return ok(yes?'Аванс выдан':'Запрос отклонён');}
+// Estimates in game seconds; this is a forecast, not a guarantee of repayment.
+function advanceCapacity(a){
+ const n=audience(a),interval=a.singleInterval||180;
+ const horizon=a.contractEnd?clamp(a.contractEnd-S.t,0,660):660;
+ const typical=2+Math.pow(n/1000,.56)*.6;
+ const steady=typical*traits(a).reach*clamp(235/interval,.65,2.1);
+ const share=1-(a.rate??10)/100;
+ return Math.max(0,Math.round(steady*horizon*ROYALTY_RATE*share*.85));
+}
+function advanceAssessment(a){
+ if(a.advanceOffer)return a.advanceOffer;
+ return judgeAdvance(a,a.request,false);
+}
+function judgeAdvance(a,amount,outlier){
+ const capacity=advanceCapacity(a),ratio=amount/Math.max(20,capacity);
+ const risk=outlier||ratio>1.45?'high':ratio>.80||trust(a)<-10||a.rep<-30?'medium':'low';
+ return {capacity,outlier,risk};
+}
+function requestAdvance(a){
+ if(!a.signed||a.debt||a.request||a.contractEnd&&a.contractEnd-S.t<=70)return false;
+ const n=audience(a),capacity=advanceCapacity(a);
+ const typical=clamp(18+Math.pow(n/1000,.59)*10,20,9000);
+ const ordinary=clamp(typical,20,Math.max(25,capacity*1.12));
+ const outlier=Math.random()<(n<40000?.095:.028);
+ const raw=outlier?Math.max(ordinary*random(4,8),n<40000?random(500,1800):600):ordinary*random(.57,1.36);
+ const step=raw>=1000?50:raw>=200?10:5;
+ const amount=Math.max(15,Math.round(Math.min(24000,raw)/step)*step);
+ a.request=amount;a.advanceOffer=judgeAdvance(a,amount,outlier);
+ const ask=outlier?['Надо срочно оплатить студию и клип. Ты можешь перевести полную сумму?','Бро, нашёл команду на клип, но нужен весь бюджет сразу.','Команда ждёт оплату за видео. Можешь авансом?','Нужна полная предоплата за запись и клип.','Мне срочно нужен бюджет на релиз и видео.','Хочу большой клип: попросили оплатить всё заранее.']:['Можешь выдать аванс на запись?','Бро, нужны деньги на студию.','Можно взять аванс на съёмку клипа?','Нужен аванс на следующий трек.','Нужен бюджет на запись.','Давай запишем новый материал! Нужен аванс.'];
+ message(a.id,'artist',ask[traits(a).tone]+' $'+amount+' верну из своих роялти.');
+ note(a.name+' просит аванс · $'+amount,'good','advance-request');saveGame();return true;
+}
+function answerAdvance(id,yes){
+ const a=artistBy(id);if(!a?.signed||!a.request)return fail('Запрос закрыт');
+ const amount=a.request,info=advanceAssessment(a);
+ if(yes&&freeCash()<amount)return fail('Не хватает денег');
+ a.request=0;delete a.advanceOffer;a.advanceAfter=S.t+int(420,720);
+ if(yes){
+   a.debt=amount;a.recovery=0;S.money-=amount;
+   if(info.outlier&&Math.random()<clamp(.46-trust(a)*.002-a.rep*.0015,.18,.72))a.advanceFlightAt=S.t+int(35,90);
+   journal('Аванс · '+a.name,-amount);changeTrust(a,4);
+   message(id,'you','Выдаю $'+amount+' под будущие роялти.');message(id,'artist','Спасибо! Верну из своей доли.');
+ }else{
+   message(id,'you',info.risk==='high'?'Не готов выделить столько: будущих роялти может не хватить.':'Сейчас не могу выдать аванс.');
+   journal('Отказ в авансе · '+a.name+' · $'+amount);changeTrust(a,info.risk==='high'?-1:-3);
+ }
+ saveGame();return ok(yes?'Аванс выдан':'Запрос отклонён');
+}
+function collectAdvance(a){
+ if(!a.recovery||!a.debt)return 0;
+ const cents=Math.min(Math.round(a.debt*100),Math.floor(a.recovery*100+1e-7));
+ if(cents<=0)return 0;
+ a.recovery=Math.max(0,a.recovery-cents/100);a.debt=Math.max(0,Math.round(a.debt*100-cents)/100);
+ a.repaid=(Math.round((a.repaid||0)*100)+cents)/100;
+ message(a.id,'system','Возврат аванса: $'+(cents/100).toFixed(2)+' · Остаток $'+a.debt.toFixed(2));
+ if(!a.debt){a.recovery=0;delete a.advanceFlightAt;a.advanceAfter=S.t+int(420,720);}
+ return cents;
+}
+function closeAdvance(a){
+ const cents=collectAdvance(a),loss=Math.round((a.debt||0)*100)/100;
+ if(cents){S.money+=cents/100;journal('Возврат аванса · '+a.name,cents/100,'income');}
+ if(loss){
+   a.advanceLoss=Math.round(((a.advanceLoss||0)+loss)*100)/100;
+   journal('Невозврат аванса · '+a.name+' · $'+loss.toFixed(2));
+   message(a.id,'system','Непогашенный остаток аванса: $'+loss.toFixed(2)+'. Списан как потеря; повторного списания с баланса нет.');
+ }
+ a.debt=0;a.recovery=0;a.request=0;delete a.advanceOffer;delete a.advanceFlightAt;
+}
+function advanceTick(){
+ for(const a of S.artists){
+   if(!a.signed||!a.advanceFlightAt||a.advanceFlightAt>S.t)continue;
+   // If the advance was already recovered through earnings there is no default.
+   if(a.debt-(a.recovery||0)<.01){delete a.advanceFlightAt;continue;}
+   message(a.id,'artist','Я прекращаю работу с лейблом. Возвращать остаток аванса не буду.');
+   a.rep=clamp(a.rep-12,-100,100);changeTrust(a,-25);
+   industryNews(a,'Досрочный уход с лейбла · невозврат аванса','scandal',null,true);
+   manageArtist(a.id,'release');a.nextContract=S.t+900;note('Артист покинул лейбл · аванс не возвращён','hot','advance-loss');saveGame();
+ }
+}
 const LABEL_PROMO=[['Плейлисты',45,60,8],['Таргет',160,90,25],['Премьера клипа',500,120,70]];
 function labelVideo(a,t,kind,song){const lead=t.album?.[song]||t.album?.[0],c={id:uid(),tid:t.id,aid:a.id,artist:a.name,title:lead?.title||t.title,albumTitle:lead?t.title:null,genre:lead?.genre??t.genre,created:S.t,kind,views:0,likes:0,format:2,rate:Math.sqrt(audience(a))*.2+(kind==='Клип артиста'?4:25)};S.labelClips.unshift(c);S.labelClips.length=Math.min(60,S.labelClips.length);S.labelPosts++;}
 function labelVideosTick(){for(const c of S.labelClips){const age=S.t-c.created;if(age>180)continue;const views=Math.round(c.rate*Math.exp(-age/70)*random(.7,1.3)),likes=Math.round(views*random(.05,.13));c.views+=views;c.likes+=likes;S.labelViews+=views;S.labelLikes+=likes;}}
-function labelPromo(id,tid,kind,song){const a=artistBy(id),t=a?.releases?.find(x=>x.id===+tid)||S.beatCredits.find(x=>x.aid===+id&&x.id===+tid&&x.labelShare&&x.releaseAt<=S.t),plan=LABEL_PROMO[+kind];if(!a?.signed||!t||!(t.label||t.labelShare)||!plan)return fail('Релиз не на твоём лейбле');if(S.promoPlans.some(p=>p.kind==='label'&&p.tid===t.id&&p.aid===a.id))return fail('Промо уже запланировано. Измени план в календаре.');if(t.promo&&t.promo.end>S.t)return fail('Промо уже идёт');if(freeCash()<plan[1])return fail('Не хватает денег');S.money-=plan[1];journal(plan[0]+" · "+a.name+" · «"+t.title+"»",-plan[1]);const songIndex=song!==''&&song!=null&&t.album?.[+song]?+song:t.album?0:null;t.promo={kind:+kind,end:S.t+plan[2],factor:random(.6,1.6),song:songIndex};industryNews(a,plan[0]+' · «'+t.title+'» · промо от лейбла','label');if(a.promoRequest===t.id){delete a.promoRequest;message(a.id,S.manager?'system':'you',(S.manager?'Лейбл запускает промо: ':'Запускаю промо: ')+plan[0]+'.');message(a.id,'artist','Спасибо! Посмотрим, как зайдёт.');}labelVideo(a,t,plan[0],songIndex);changeTrust(a,2);saveGame();return ok('Продвижение запущено');}
+function labelPromo(id,tid,kind,song){const a=artistBy(id),t=a?.releases?.find(x=>x.id===+tid)||S.beatCredits.find(x=>x.aid===+id&&x.id===+tid&&x.labelShare&&x.releaseAt<=S.t),plan=LABEL_PROMO[+kind];if(!a?.signed||!t||!(t.label||t.labelShare)||!plan)return fail('Релиз не на твоём лейбле');if(t.promo&&t.promo.end>S.t)return fail('Промо уже идёт');if(freeCash()<plan[1])return fail('Не хватает денег');S.money-=plan[1];journal(plan[0]+" · "+a.name+" · «"+t.title+"»",-plan[1]);const songIndex=song!==''&&song!=null&&t.album?.[+song]?+song:t.album?0:null;t.promo={kind:+kind,end:S.t+plan[2],factor:random(.6,1.6),song:songIndex};industryNews(a,plan[0]+' · «'+t.title+'» · промо от лейбла','label',null,true);if(a.promoRequest===t.id){delete a.promoRequest;message(a.id,S.manager?'system':'you',(S.manager?'Лейбл запускает промо: ':'Запускаю промо: ')+plan[0]+'.');message(a.id,'artist','Спасибо! Посмотрим, как зайдёт.');}labelVideo(a,t,plan[0],songIndex);changeTrust(a,2);saveGame();return ok('Продвижение запущено');}
 function labelBoost(t){const base=t.promo&&S.t<t.promo.end?LABEL_PROMO[t.promo.kind][3]*t.promo.factor:0;return base+(t.videoUntil>S.t?3:0);}
 function labelLaunch(a,t){labelVideo(a,t,'Клип артиста');t.videoUntil=S.t+90;if(!a.promoRequest&&!(a.promoAfter>S.t)&&!(S.requestAfter>S.t)&&S.artists.filter(x=>x.promoRequest).length<(S.manager?3:1)&&Math.random()<.22){a.promoRequest=t.id;a.promoAfter=S.t+360;S.requestAfter=S.t+(S.manager?75:150);a.promoBudget=pick([160,500,500]);if(S.manager){if(!S.manager.plan.length)S.manager.next=Math.max(S.manager.next,S.t+95);message(a.id,'artist','«'+t.title+'» уже в TikTok. Передал заявку на промо Лере.');return;}message(a.id,'artist','«'+t.title+'» уже в TikTok. Поможешь с промо?');note(a.name+' просит промо · «'+t.title+'»','good');}}
 function labelCatalog(a){return [...(a.releases||[]).filter(t=>t.label),...S.beatCredits.filter(c=>c.aid===a.id&&c.labelShare&&c.releaseAt<=S.t)].sort((x,y)=>y.created-x.created);}
 function declinePromo(id){const a=artistBy(id);if(!a?.promoRequest)return fail('Запрос закрыт');delete a.promoRequest;message(id,'you','Давай пока без платного промо.');changeTrust(a,-2);saveGame();return ok('Запрос отклонён');}
-function industryNews(a,text,type='release',other=null){S.industry.unshift({id:a.id,other:other?.id,text,type,time:S.t,newsId:uid()});S.industry.length=Math.min(40,S.industry.length);}
+function newsMetrics(a,now=S.t){
+ const listeners=audience(a),recent=(a.releases||[]).filter(t=>now-t.created<=720).reduce((n,t)=>n+(t.streams||0),0);
+ const demand=listeners*.18+Math.max(0,a.fans||0)*.20+recent*.60;
+ return {listeners,demand};
+}
+function newsEligible(a,type,other=null,now=S.t){
+ if(!a)return false;
+ const {listeners,demand}=newsMetrics(a,now),floor=type==='change'?80000:type==='life'?18000:type==='scandal'?25000:12000;
+ const own=listeners>=floor&&demand>=floor*.18;
+ if(own)return true;
+ if(other&&type==='release'){const peer=newsMetrics(other,now);return peer.listeners>=65000&&peer.demand>=15000;}
+ return false;
+}
+function industryNews(a,text,type='release',other=null,related=false){
+ const relevant=newsEligible(a,type,other);if(!relevant&&!related)return null;
+ const scope=relevant?'scene':'label';
+ const n={id:a.id,other:other?.id,text,type,scope,time:S.t,newsId:uid()};
+ S.industry.unshift(n);S.industry.length=Math.min(40,S.industry.length);return n;
+}
 function npcRelease(a,partner=null,event='normal'){
  if(!a||releaseWait(a))return;if(partner&&releaseWait(partner))partner=null;a.lastRelease=S.t;if(partner)partner.lastRelease=S.t;const id=uid(),breach=event==='breach'&&a.signed,scandal=event==='scandal',label=!!a.signed&&!breach;
  const t={id,title:generateTitle(a.genre),genre:a.genre,created:S.t,streams:0,guestId:partner?.id||null,label,breach,company:rivalCompany(a),window:[],reach:audience(a)+(partner?audience(partner)*.5:0),factor:traits(a).reach*random(.65,1.45)};
@@ -504,13 +656,36 @@ function npcRelease(a,partner=null,event='normal'){
  else if(Math.random()<.05){a.mood=(traits(a).tone+1)%6;industryNews(a,'Новый стиль общения: '+tones[a.mood].toLowerCase(),'change');}
  return t;
 }
-function jointEvent(a,b,kind){if(!a||!b||a===b)return;const delta=kind==='wedding'?2:kind==='split'?-2:1;for(const x of [a,b]){x.rep=clamp(x.rep+delta,-100,100);if(x.signed)labelAdjust(Math.sign(delta));}industryNews(a,kind==='wedding'?'Свадьба · оба получили +2 репутации':kind==='split'?'Расставание · обоим −2 репутации':'Совместное выступление · обоим +1 репутации','life',b);}
-function personalEvent(a,kind){const other=pick(S.artists.filter(x=>x!==a&&x.rep<0));const options={wedding:['Свадьба! Поклонники поздравляют пару',2],divorce:['Развод. Пара объявила о расставании',-2],support:other?['Поддержка артиста «'+other.name+'» с репутацией '+signed(other.rep)+' вызвала спор',-3]:['Сбор средств на музыкальную школу',2],charity:['Благотворительный концерт для детской студии',3],travel:['Отпуск у моря · пауза в работе',0],pet:['В доме появился щенок. Фанаты выбирают имя',1],move:['Переезд в новую квартиру · первые фото студии',1],live:['Срыв прямого эфира после спора с фанатами',-3],birthday:['День рождения · встреча с поклонниками',1],school:['Бесплатный мастер-класс для новичков',2]};const [text,delta]=options[kind]||pick(LIFE_NEWS.filter(x=>!S.industry.slice(0,12).some(n=>n.text.startsWith(x[0]))));const before=a.rep;a.rep=clamp(a.rep+delta,-100,100);a.married=kind==='wedding'?true:kind==='divorce'?false:a.married;const change=a.rep-before;industryNews(a,text+(change?' · Репутация '+signed(change):''),'life');S.industry[0].reaction=change>0?'Поздравить':change<0?'Поддержать':'';if(a.signed&&change)labelAdjust(Math.sign(change));if(kind==='travel')a.breakUntil=S.t+60;if(kind==='support'||kind==='live')a.mood=(traits(a).tone+1)%6;if(change>0)a.fans+=Math.round(audience(a)*.001*change);}
-const LIFE_NEWS=[['Выступление на крыше · билеты раскупили за час',3],['Радио впервые поставило трек в эфир',2],['Открыта собственная студия',2],['Собран первый виниловый тираж',1],['Встреча с фанатами в маленьком клубе',2],['Репетиции с живым оркестром',1],['Потерян ноутбук с демками',-1],['Анонс тура по пяти городам',2],['Клип снят одним дублем',1],['Отменён концерт · зрителям вернули деньги',-2],['Стрим с разбором своих битов',1],['Запущена линия мерча',1],['Записан подкаст о начале карьеры',1],['Исполнитель взял паузу в соцсетях',0],['Съёмки в кино · первая роль',2],['Трек попал в саундтрек игры',3],['Перенос тура · проблемы с площадкой',-1],['Спор с организатором из-за гонорара',-2],['Критики отметили неожиданную смену жанра',2],['Акустический сет в метро',1],['Бэкстейдж со съёмок стал мемом',1],['Закрыта старая студия · поиск нового места',0],['Сорвался эфир из-за проблем со звуком',-1],['Фанаты собрали хор для концерта',2],['Выпущен сборник неизданных демо',1],['Встреча выпускников музыкальной школы',1],['Пропущен саундчек перед фестивалем',-2],['Клип получил приз зрительских симпатий',3],['Вышла коллекция обложек с местным художником',1],['Репетиция тура в прямом эфире',1],['Выступление без фонограммы на фестивале',2],['Музыкант вернулся после отпуска',1]];
+function jointEvent(a,b,kind){if(!a||!b||a===b||!newsEligible(a,'life')||!newsEligible(b,'life'))return;const delta=kind==='wedding'?2:kind==='split'?-2:1;for(const x of [a,b]){x.rep=clamp(x.rep+delta,-100,100);if(x.signed)labelAdjust(Math.sign(delta));}industryNews(a,kind==='wedding'?'Свадьба · оба получили +2 репутации':kind==='split'?'Расставание · обоим −2 репутации':'Совместное выступление · обоим +1 репутации','life',b);}
+const LIFE_NEWS=[
+ ['Радио впервые поставило трек в эфир',2,18000,3200],['Записан подкаст о начале карьеры',1,18000,3200],['Клип снят одним дублем',1,18000,3200],['Небольшой акустический сет в клубе',1,18000,3800],['Стрим с разбором своих битов',1,24000,4500],['Встреча с фанатами в маленьком клубе',2,28000,6500],['Выпущен сборник неизданных демо',1,30000,6500],['Открыта собственная студия',2,45000,9000],['Первый ограниченный тираж мерча по предзаказу',2,60000,19500],['Собран первый виниловый тираж',1,80000,22000],['Выступление на крыше · первый аншлаг',3,85000,25000],['Клип получил приз зрительских симпатий',3,90000,24000],['Трек попал в саундтрек игры',3,120000,30000],['Спор с организатором из-за гонорара',-2,130000,30000],['Вышла новая коллекция мерча',2,180000,50000],['Анонс тура по пяти городам',2,230000,70000],['Выступление без фонограммы на фестивале',2,250000,75000],['Репетиции с живым оркестром',1,380000,115000],['Анонс большого тура · добавлены даты',3,650000,180000]
+];
+function lifeOptions(a){const {listeners,demand}=newsMetrics(a);return LIFE_NEWS.filter(([text,,min,need])=>listeners>=min&&demand>=need&&!S.industry.slice(0,14).some(n=>n.text.startsWith(text)));}
+function personalEvent(a,kind){
+ if(!newsEligible(a,'life'))return;
+ const {listeners,demand}=newsMetrics(a);
+ const options={wedding:['Свадьба! Поклонники поздравляют пару',2,240000,45000],divorce:['Развод. Пара объявила о расставании',-2,240000,45000],support:['Публичное обращение к поклонникам вызвало спор',-3,105000,24000],charity:['Благотворительный концерт для детской студии',3,60000,14000],travel:['Пауза в работе после серии релизов',0,85000,15000],pet:['Поклонники выбирают имя щенку артиста',1,400000,75000],move:['Артист показал новую домашнюю студию',1,42000,10000],live:['Срыв прямого эфира после спора с фанатами',-3,100000,23000],birthday:['На встрече с поклонниками отметили день рождения',1,110000,30000],school:['Бесплатный мастер-класс для новичков',2,30000,6200]};
+ const opt=options[kind],entry=opt&&listeners>=opt[2]&&demand>=opt[3]&&!S.industry.slice(0,14).some(n=>n.text.startsWith(opt[0]))?opt:pick(lifeOptions(a));
+ if(!entry)return;
+ const [text,delta]=entry,before=a.rep;
+ a.rep=clamp(a.rep+delta,-100,100);if(opt===entry&&(kind==='wedding'||kind==='divorce'))a.married=kind==='wedding';
+ const change=a.rep-before,n=industryNews(a,text+(change?' · Репутация '+signed(change):''),'life');
+ if(n)n.reaction=change>0?'Поздравить':change<0?'Поддержать':'';
+ if(a.signed&&change)labelAdjust(Math.sign(change));if(opt===entry&&kind==='travel')a.breakUntil=S.t+60;
+ if(opt===entry&&(kind==='support'||kind==='live'))a.mood=(traits(a).tone+1)%6;if(change>0)a.fans+=Math.round(listeners*.001*change);
+}
+function sceneLifeTick(){
+ const pool=S.artists.filter(a=>newsEligible(a,'life')&&S.t-(a.lifeNewsAt??-180)>=180);
+ if(!pool.length)return;
+ let a=pick(pool);if(Math.random()<.54){const b=pick(pool);if(newsMetrics(b).demand>newsMetrics(a).demand)a=b;}
+ a.lifeNewsAt=S.t;
+ if(Math.random()<.14&&newsMetrics(a).demand>=22000){const peers=pool.filter(x=>x!==a&&x.genre===a.genre&&newsMetrics(x).demand>=8500);if(peers.length){jointEvent(a,pick(peers),'concert');return;}}
+ personalEvent(a,Math.random()<.74?'news':pick([a.married?'divorce':'wedding','support','charity','pet','move','travel','live','birthday','school']));
+}
 function reactToNews(id){const n=S.industry.find(n=>n.newsId===+id),a=n&&artistBy(n.id);if(!a||!n.reaction||n.reacted)return fail('Событие недоступно');n.reacted=true;const delta=changeTrust(a,2);message(a.id,'you',n.reaction==='Поздравить'?'Поздравляю! Рад за тебя.':'Держись, всё наладится.');message(a.id,'artist',['Спасибо за поддержку.','Спасибо, бро!','Очень ценю это.','Спасибо.','Принято, спасибо.','О, спасибо!'][traits(a).tone]+trustMessage(delta));if(a.rep<0)repAdjust(-1);saveGame();return ok('Ответ отправлен'+(a.rep<0?' · репутация −1':''));}
 function managerMessage(text,from='manager'){const m=S.manager;m.messages.push({text,from,time:S.t});m.messages=m.messages.slice(-60);if(from==='manager')m.unread++;}
 function hireManager(){if(!S.label||S.manager)return fail('Менеджер уже нанят или нет лейбла');if(freeCash()<350)return fail('Нужно $350');S.money-=350;journal("Менеджер нанят",-350);S.manager={level:1,messages:[],unread:0,next:S.t+30,plan:[],offer:null,searchAt:0,reportAt:S.t+240};managerMessage('Я Лера, менеджер лейбла. Соберу заявки артистов и предложу бюджет. Без твоего разрешения не потрачу ни доллара.');saveGame();return ok('Лера в команде');}
-function managerPlan(){return S.artists.filter(a=>a.signed&&a.promoRequest&&labelCatalog(a).some(t=>t.id===a.promoRequest&&!(t.promo?.end>S.t))&&!S.promoPlans.some(p=>p.kind==='label'&&p.aid===a.id&&p.tid===a.promoRequest)).map(a=>({aid:a.id,tid:a.promoRequest,amount:a.promoBudget||500}));}
+function managerPlan(){return S.artists.filter(a=>a.signed&&a.promoRequest&&labelCatalog(a).some(t=>t.id===a.promoRequest&&!(t.promo?.end>S.t))).map(a=>({aid:a.id,tid:a.promoRequest,amount:a.promoBudget||500}));}
 const managerCosts=[0,700,1400];
 function upgradeManager(){const m=S.manager;if(!m||m.level>=3)return fail('Улучшение недоступно');const price=managerCosts[m.level];if(freeCash()<price)return fail('Не хватает денег');S.money-=price;journal("Улучшение менеджера",-price);m.level++;m.searchAt=S.t+15;managerMessage(m.level===2?'Теперь могу договариваться с артистами. Выбери кого-нибудь в его профиле.':'Начинаю самостоятельно искать артистов. Сначала уточню условия, потом спрошу тебя.');saveGame();return ok('Уровень '+m.level);}
 function managerNegotiate(id){const m=S.manager,a=artistBy(id);if(!m||m.level<2)return fail('Нужен 2-й уровень менеджера');if(m.offer||m.target)return fail('Сначала заверши текущие переговоры');if(!a||contractBlock(a)||S.conversations[a.id]?.contract)return fail('Сейчас переговоры недоступны');m.target={aid:a.id,due:S.t+20};m.searchAt=S.t+180;managerMessage('Обсуждаю условия с '+a.name+'. Вернусь с ответом через 20 секунд.');saveGame();return ok('Переговоры начались');}
@@ -520,19 +695,19 @@ function managerContracts(m){if(m.level<2||m.offer)return;
  if(Math.random()<.17){a.nextContract=S.t+240;managerMessage(a.name+' пока не планирует менять лейбл.');}else{const term=pick([300,600,1200]);const adjusted=Math.ceil(amount*(term===600?.85:1)/10)*10;m.offer={aid:a.id,amount:adjusted,rate,term,interval:180};managerMessage(a.name+' готов подписаться за $'+adjusted+'. Лейблу — '+rate+'% с новых релизов · '+(term?term/60+' игровых минут':'бессрочно')+'. Подписываем?');}saveGame();return;}
  if(m.level===3&&m.searchAt<=S.t){m.searchAt=S.t+180;const pool=S.artists.filter(a=>!contractBlock(a)&&!S.conversations[a.id]?.contract&&contractPrice(a,15)<=freeCash()*.8);if(pool.length)managerNegotiate(pick(pool).id);}}
 function managerDecision(yes){const m=S.manager,o=m?.offer;if(!o)return fail('Нет предложения');const a=artistBy(o.aid);if(!a||a.signed)return fail('Предложение устарело');if(yes&&freeCash()<o.amount)return fail('Не хватает денег');m.offer=null;m.searchAt=S.t+180;managerMessage(yes?'Подписываем.':'Не подписываем.','you');if(yes){signArtist(a,S.label,o.amount,o.rate,o.term||0,o.interval||180);managerMessage(a.name+' в команде. Аванс $'+o.amount+' выплачен.');}else{a.nextContract=S.t+180;managerMessage('Хорошо, отказалась от сделки.');}saveGame();return ok(yes?'Контракт подписан':'Предложение отклонено');}
-function managerTick(){const m=S.manager;if(!m)return;managerContracts(m);if(S.t>=m.reportAt){m.reportAt=S.t+240;const h=S.history.slice(0,2);if(h.some(x=>x.labelIncome||x.recovered))managerMessage('За два квартала: доход лейбла $'+h.reduce((n,x)=>n+(x.labelIncome||0),0).toFixed(2)+' · возврат авансов $'+h.reduce((n,x)=>n+(x.recovered||0),0).toFixed(2)+'. Баланс $'+S.money.toFixed(2)+'.');}m.plan=m.plan.filter(x=>artistBy(x.aid)?.promoRequest===x.tid&&!S.promoPlans.some(p=>p.kind==='label'&&p.aid===x.aid&&p.tid===x.tid));if(m.plan.length){managerAuto(m);return;}if(m.next>S.t)return;const list=managerPlan();if(!list.length)return;m.plan=list;m.next=S.t+120;managerMessage('Запросов: '+list.length+' · общая смета '+list.reduce((n,x)=>n+x.amount,0)+' $. Сколько выделишь? Распределю по релизам.');managerAuto(m);saveGame();}
+function managerTick(){const m=S.manager;if(!m)return;managerContracts(m);if(S.t>=m.reportAt){m.reportAt=S.t+240;const h=S.history.slice(0,2);if(h.some(x=>x.labelIncome||x.recovered))managerMessage('За два квартала: доход лейбла $'+h.reduce((n,x)=>n+(x.labelIncome||0),0).toFixed(2)+' · возврат авансов $'+h.reduce((n,x)=>n+(x.recovered||0),0).toFixed(2)+'. Баланс $'+S.money.toFixed(2)+'.');}m.plan=m.plan.filter(x=>artistBy(x.aid)?.promoRequest===x.tid);if(m.plan.length){return;}if(m.next>S.t)return;const list=managerPlan();if(!list.length)return;m.plan=list;m.next=S.t+120;managerMessage('Запросов: '+list.length+' · общая смета '+list.reduce((n,x)=>n+x.amount,0)+' $. Сколько выделишь? Распределю по релизам.');saveGame();}
 function fundManager(value,automatic=false){const m=S.manager,amount=Number(value);if(!m?.plan.length)return fail('Нет активной сметы');if(!Number.isSafeInteger(amount)||amount<0||amount>freeCash())return fail('Проверь сумму и свободный баланс');let left=amount,count=0;const receipts=[];const list=m.plan.filter(x=>artistBy(x.aid)?.promoRequest===x.tid);if(amount&&amount<45)return fail('Минимум $45 или откажись');managerMessage(automatic?'Использую разрешённый автолимит: до $'+amount+'.':amount?'Бюджет: $'+amount+'.':'В этот раз без промо.',automatic?'manager':'you');for(const [i,x] of list.entries()){const a=artistBy(x.aid),limit=Math.min(x.amount,Math.floor(left/(list.length-i)));const plan=limit>=500?2:limit>=160?1:limit>=45?0:-1;if(plan>=0&&labelPromo(x.aid,x.tid,plan).ok){left-=LABEL_PROMO[plan][1];count++;receipts.push(a.name+' · '+LABEL_PROMO[plan][0]+' · $'+LABEL_PROMO[plan][1]);}else if(!automatic&&a.promoRequest===x.tid){delete a.promoRequest;message(a.id,'system','Менеджер закрыл заявку: в этот раз без промо.');}}
  m.plan=[];m.next=S.t+120;managerMessage((receipts.length?receipts.join('\n')+'\n':'')+'Продвинуто: '+count+' · потрачено $'+(amount-left)+'. '+(left?'Остаток $'+left+' у тебя.':'Смета закрыта.'));saveGame();return ok('Потрачено $'+(amount-left));}
 function industryTick(){labelVideosTick();
  for(const a of S.artists){if(!a.signed||!a.singleInterval||S.t<(a.nextSingle||0)||releaseWait(a)||(a.breakUntil>S.t))continue;if(npcRelease(a,null,!a.issue&&Math.random()<.04?'breach':'normal')){a.nextSingle=S.t+a.singleInterval;saveGame();}}
- if(S.t%20===0){const pool=S.artists.filter(a=>a.signed),a=pool.length&&Math.random()<.25?pick(pool):pick(S.artists);if(Math.random()<.2)jointEvent(a,pick(S.artists),pick(['wedding','concert','concert']));else personalEvent(a,Math.random()<.62?'news':pick([a.married?'divorce':'wedding','support','charity','pet','move','travel','live','birthday','school']));}
- if(S.t%5===0){for(const a of S.artists){if(!a.signed||a.request||a.debt)continue;if(!a.advanceAfter)a.advanceAfter=S.t+int(240,480);else if(S.t>=a.advanceAfter&&!S.artists.some(x=>x.request)){requestAdvance(a);break;}}managerTick();}
+ if(S.t%35===0)sceneLifeTick();
+ if(S.t%5===0){for(const a of S.artists){if(!a.signed||a.request||a.debt)continue;if(!a.advanceAfter)a.advanceAfter=S.t+int(240,480);else if(S.t>=a.advanceAfter&&!S.artists.some(x=>x.request)&&requestAdvance(a))break;}managerTick();}
  if(S.t%8===0){const pool=S.artists.filter(a=>!a.signed),a=pool.length?pick(pool):null;if(a&&!(a.breakUntil>S.t)){const b=Math.random()<.34?pick(pool):null;const roll=Math.random();npcRelease(a,b!==a?b:null,!a.issue&&roll<.045?'scandal':!a.issue&&a.signed&&roll<.095?'breach':!a.issue&&roll<.15?'flop':'normal');}}
  if(S.t%5!==0)return;
  for(const a of S.artists){if(!a.releases)continue;for(const t of a.releases){const age=S.t-t.created;if(age>720&&!labelBoost(t))continue;const n=Math.round(((2+Math.pow(t.reach/1000,.56)*.6)*t.factor*awardReach(a)*(t.genre===S.trend?1.12:1)*Math.exp(-age/260)*random(.75,1.25)+labelBoost(t))*5);t.streams+=n;spreadAlbum(t,n,t.promo?.song!=null&&t.promo.end>S.t?{[t.promo.song]:1}:null);(t.window??=[]).push(n);if(t.window.length>24)t.window.shift();if(t.label)addLabelRoyalty(a,n);if(age<=5||t.album)a.fans+=Math.round(n*.012);}}
 }
-function manageArtist(id,action){const a=artistBy(id);if(!a?.signed)return fail('Артист не на лейбле');if(action==='fine'&&a.issue){const fee=a.issue.fee;S.money+=fee;journal("Штраф · "+a.name,fee,"income");labelAdjust(2);changeTrust(a,-15);a.fines=(a.fines||0)+1;a.issue=null;message(a.id,'system','Штраф №'+a.fines+' · $'+fee+'.');if(a.fines>=2&&Math.random()<clamp(.24*(a.fines-1)-trust(a)*.003,0,1)){message(a.id,'artist','Опять штраф? Я так больше не работаю. Ухожу с лейбла.');industryNews(a,'Уход с лейбла после '+a.fines+' штрафов','scandal');labelAdjust(-3);manageArtist(id,'release');note(a.name+' ушёл с лейбла после штрафов','hot');return ok('Штраф получен. Артист ушёл.');}if(a.fines>=2)message(a.id,'artist','Ещё один штраф — и я подумаю об уходе.');saveGame();return ok('Штраф получен · +$'+fee);}
- if(action==='release'){journal("Договор завершён · "+a.name);a.signed=false;a.contractEnd=0;a.tourRequest=false;for(const p of S.promoPlans.filter(p=>p.kind==='label'&&p.aid===a.id))cancelPromoPlan(p.id);delete a.promoRequest;a.request=0;a.issue=null;for(const t of a.releases||[]){t.label=false;delete t.promo;delete t.videoUntil;}for(const c of S.beatCredits)if(c.aid===a.id){c.labelShare=false;delete c.promo;delete c.videoUntil;}a.nextContract=S.t+180;message(a.id,'system','Контракт завершён. Новых начислений лейблу не будет.');saveGame();return ok('Контракт завершён');}return fail('Нет нарушения');}
+function manageArtist(id,action){const a=artistBy(id);if(!a?.signed)return fail('Артист не на лейбле');if(action==='fine'&&a.issue){const fee=a.issue.fee;S.money+=fee;journal("Штраф · "+a.name,fee,"income");labelAdjust(2);changeTrust(a,-15);a.fines=(a.fines||0)+1;a.issue=null;message(a.id,'system','Штраф №'+a.fines+' · $'+fee+'.');if(a.fines>=2&&Math.random()<clamp(.24*(a.fines-1)-trust(a)*.003,0,1)){message(a.id,'artist','Опять штраф? Я так больше не работаю. Ухожу с лейбла.');industryNews(a,'Уход с лейбла после '+a.fines+' штрафов','scandal',null,true);labelAdjust(-3);manageArtist(id,'release');note(a.name+' ушёл с лейбла после штрафов','hot');return ok('Штраф получен. Артист ушёл.');}if(a.fines>=2)message(a.id,'artist','Ещё один штраф — и я подумаю об уходе.');saveGame();return ok('Штраф получен · +$'+fee);}
+ if(action==='release'){journal("Договор завершён · "+a.name);closeAdvance(a);a.signed=false;a.contractEnd=0;a.tourRequest=false;delete a.promoRequest;a.request=0;a.issue=null;for(const t of a.releases||[]){t.label=false;delete t.promo;delete t.videoUntil;}for(const c of S.beatCredits)if(c.aid===a.id){c.labelShare=false;delete c.promo;delete c.videoUntil;}a.nextContract=S.t+180;message(a.id,'system','Контракт завершён. Новых начислений лейблу не будет.');saveGame();return ok('Контракт завершён');}return fail('Нет нарушения');}
 function startAlbum(ids,title,guests={}){const beats=[...new Set(ids.map(Number))].map(beatBy);if(beats.length<3||beats.length>5||beats.some(b=>!b))return fail('Выбери от 3 до 5 готовых битов');if(S.jobs.filter(j=>j.type==='record').length>=recordSlots()||S.tracks.length+S.jobs.filter(j=>j.type==='record').length>=100)return fail('Нет места в студии или каталоге');const selectedGuests=beats.map(b=>guests[b.id]?artistBy(guests[b.id]):null);if(beats.some((b,i)=>guests[b.id]&&!selectedGuests[i])||selectedGuests.some(a=>a&&(!a.signed&&trust(a)<FRIEND||releaseWait(a))))return fail('Гость занят или пока не согласен на совместную работу');const cost=beats.length*55;if(freeCash()<cost)return fail('Не хватает денег на выпуск');S.money-=cost;journal("Запись альбома",-cost);for(const b of beats)closeOffers(b);S.beats=S.beats.filter(b=>!beats.includes(b));const duration=Math.max(beats.length*12,(S.lastRelease??-60)+60-S.t,...S.jobs.filter(j=>j.type==='record').map(j=>j.end+60-S.t));S.jobs.push({type:'record',id:uid(),title:title.trim().slice(0,32)||generateTitle(beats[0].genre),beat:{genre:beats[0].genre,quality:Math.round(beats.reduce((n,b)=>n+b.quality,0)/beats.length)},album:beats.map(b=>({title:b.title,genre:b.genre,quality:b.quality,streams:0,guestId:guests[b.id]?+guests[b.id]:null})),aid:null,performer:stageName(),imprint:S.label,end:S.t+duration,duration});saveGame();return ok('Запись альбома началась');}
 // Career simulation, albums, independent companies, awards and tours.
 const COMPANIES=['NORTH SOUND','VOID MUSIC','WAVE ROOM','AFTER HOURS','PULSE RECORDS'];
