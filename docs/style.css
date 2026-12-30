@@ -129,3 +129,18 @@ h1 span{display:block;color:var(--blue)}
  .studio-meter i:nth-child(3n+2){--r:3}.studio-meter i:nth-child(3n){--r:5}
  @keyframes levels{from{transform:scaleY(.5);opacity:.65}to{transform:scaleY(1);opacity:1}}
 }
+
+/* Center the lockup and give the main controls a larger, rounder shape. */
+.hero-body{align-items:center;text-align:center}
+.hero-copy{width:100%;display:flex;flex-direction:column;align-items:center}
+.hero h1{width:100%;letter-spacing:-.07em;padding-inline-start:.07em}
+.hero h1 span{color:#4b88ff;text-shadow:0 0 42px #1468ff79,0 6px 32px #000b}
+.hero::after{background:linear-gradient(180deg,#060a1430,#070c183e 35%,#070d19bd 72%,var(--base)),radial-gradient(ellipse at 50% 62%,#060b1690 0,#060b1600 70%)}
+.start{min-height:64px;min-width:min(100%,290px);padding:14px 24px;border-radius:22px;font-size:clamp(17px,2.4vw,20px)}
+.download-options{gap:clamp(19px,3vw,34px)}
+.platform{flex-basis:350px}
+.platform .button{min-height:78px;border-radius:23px;padding-inline:clamp(14px,3vw,24px);font-size:clamp(17px,2vw,21px)}
+@media (min-width:641px){
+ .hero::after{background:radial-gradient(ellipse at 50% 48%,#060b18d4 0,#080c18a2 31%,#080c1819 73%),linear-gradient(180deg,#0b0d1333,transparent 28%,transparent 69%,var(--base))}
+ .hero-copy{margin-block:20px}
+}
